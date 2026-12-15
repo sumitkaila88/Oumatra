@@ -4,7 +4,7 @@ export function Manifesto() {
       <div className="manifesto-refined__resonance" aria-hidden="true" />
       <div className="frame">
         <p><span>One</span> purpose.</p>
-        <p><span>Many</span> companies.</p>
+        <p><span>Many</span> products.</p>
         <p>Built for generations.</p>
       </div>
     </section>

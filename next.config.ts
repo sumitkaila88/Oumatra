@@ -30,6 +30,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/companies", destination: "/products", permanent: true }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: [...securityHeaders] }];
   },

@@ -20,7 +20,7 @@ export default function ContactPage() {
           <p className="eyebrow">Contact</p>
           <h1 id="contact-title">Some conversations are worth beginning.</h1>
           <SectionDivider />
-          <p>For company, partnership and general enquiries, reach OUMATRA here.</p>
+          <p>Tell us about your project, who it’s for and what you want to achieve. We also welcome product and partnership enquiries.</p>
         </header>
         <article className="contact-wire__panel" aria-labelledby="contact-pathway-title">
           <div className="contact-wire__wave" aria-hidden="true">{[12,22,36,54,78,108,78,54,36,22,12].map((height,index)=><i key={`${height}-${index}`} style={{height}} />)}</div>

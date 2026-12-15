@@ -8,6 +8,7 @@ import "./globals.css";
 import "./refinements.css";
 import "./homepage-sections.css";
 import "./inner-pages.css";
+import "./studio.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -28,14 +29,14 @@ export const metadata: Metadata = {
     template: "%s | OUMATRA",
   },
   description:
-    "OUMATRA is home to ideas and companies built with purpose, patience, and a long view.",
+    "We build our own digital products and work with businesses to design and develop theirs.",
   applicationName: "OUMATRA",
   alternates: { canonical: "/" },
-  keywords: ["OUMATRA", "purpose", "companies"],
+  keywords: ["OUMATRA", "digital products", "application development"],
   openGraph: {
     title: "OUMATRA — From Sound. Beyond Silence.",
     description:
-      "OUMATRA is home to ideas and companies built with purpose, patience, and a long view.",
+      "We build our own digital products and work with businesses to design and develop theirs.",
     images: [{ url: "/brand/social/oumatra-social-avatar.png", width: 512, height: 512, alt: "OUMATRA" }],
     type: "website",
     locale: "en_US",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "OUMATRA — From Sound. Beyond Silence.",
     description:
-      "OUMATRA is home to ideas and companies built with purpose, patience, and a long view.",
+      "We build our own digital products and work with businesses to design and develop theirs.",
     images: ["/brand/social/oumatra-social-avatar.png"],
   },
   icons: {

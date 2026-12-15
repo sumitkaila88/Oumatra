@@ -1,0 +1,59 @@
+.studio {
+  background: radial-gradient(ellipse at top right, #e4e9e5, transparent 55%), var(--ivory);
+  padding: clamp(4rem, 7vw, 7rem) 0;
+}
+.studio--page { padding-top: clamp(9rem, 14vw, 13rem) }
+.studio header { max-width: 38rem; margin: auto; text-align: center }
+.studio :is(h1,h2,h3,dt) { font: 400 clamp(2.2rem, 5vw, 4.5rem)/1.12 var(--font-source-serif), Georgia, serif; letter-spacing: -.04em }
+.studio :is(h1,h2,h3) { margin: 1rem 0 }
+.studio em { color: var(--plum) }
+.studio :is(p:not(.eyebrow),dd) { line-height: 1.75; color: #395660; text-wrap: pretty }
+.studio a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--peach);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.studio a:hover { color: var(--plum) }
+.studio-services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.studio-services div { border-top: 1px solid var(--line); padding-top: 1.5rem }
+.studio-services dt { font-size: 1.55rem; margin-bottom: .75rem }
+.studio-services dd { font-size: .92rem }
+.studio-project {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  align-items: center;
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+.studio-project h3 { font-size: clamp(2rem, 4vw, 3.5rem) }
+.studio-preview { position: relative; padding: 8% 12% 11% 6%; background: #d8e3e0; border-radius: 1rem }
+.studio-preview img { border-radius: .55rem; box-shadow: 0 1rem 2rem #0e3d4a30; width: 100% }
+.studio-preview img:last-child { position: absolute; width: 21%; right: 5%; bottom: 6%; border: 3px solid var(--teal) }
+.store-links, .product-screens { display: flex; gap: .8rem; margin-top: 1.75rem; flex-wrap: wrap }
+.store-links a { font-size: .88rem; padding: .75rem 1rem; border: 1px solid #ffffff70; border-radius: 2rem }
+.store-links a:hover { background: #ffffff20 }
+.product-screens img, .klans-preview { border: 4px solid #102628; border-radius: 1.2rem; box-shadow: 0 .8rem 1.6rem #0003 }
+.product-screens img { width: min(40%, 8rem) }
+.klans-preview { position: absolute; width: 27%; right: 5%; bottom: -8%; transform: rotate(6deg) }
+.company-panel--klans .company-panel__copy { width: 62% }
+@media (max-width: 960px) {
+  .studio-services { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 760px) {
+  .studio-project { grid-template-columns: 1fr; gap: 2rem }
+  .klans-preview { bottom: 5%; right: 3% }
+}
+@media (max-width: 500px) {
+  .studio-services { grid-template-columns: 1fr; gap: 1rem }
+  .studio-services div { padding-top: 1rem }
+}
