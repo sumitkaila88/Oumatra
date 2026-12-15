@@ -39,11 +39,17 @@
 .studio-preview { position: relative; padding: 8% 12% 11% 6%; background: #d8e3e0; border-radius: 1rem }
 .studio-preview img { border-radius: .55rem; box-shadow: 0 1rem 2rem #0e3d4a30; width: 100% }
 .studio-preview img:last-child { position: absolute; width: 21%; right: 5%; bottom: 6%; border: 3px solid var(--teal) }
-.store-links, .product-screens { display: flex; gap: .8rem; margin-top: 1.75rem; flex-wrap: wrap }
-.store-links a { font-size: .88rem; padding: .75rem 1rem; border: 1px solid #ffffff70; border-radius: 2rem }
-.store-links a:hover { background: #ffffff20 }
-.product-screens img, .klans-preview { border: 4px solid #102628; border-radius: 1.2rem; box-shadow: 0 .8rem 1.6rem #0003 }
-.product-screens img { width: min(40%, 8rem) }
+.store-links { display: flex; align-items: center; gap: 1rem; margin: 1.75rem 0; flex-wrap: wrap }
+.store-links a {
+  display: block;
+  border-radius: .5rem;
+  box-shadow: 0 4px 10px #00181e40;
+}
+.store-links img { height: 44px; width: auto; max-width: none }
+/* Google includes transparent padding around its badge. */
+.store-links img[src="/stores/google.png"] { height: 65.48px; margin: -10.74px }
+.store-links a:is(:focus-visible, :hover) { outline: 2px solid #40d4df; outline-offset: 4px }
+.klans-preview { border: 4px solid #102628; border-radius: 1.2rem; box-shadow: 0 .8rem 1.6rem #0003 }
 .klans-preview { position: absolute; width: 27%; right: 5%; bottom: -8%; transform: rotate(6deg) }
 .company-panel--klans .company-panel__copy { width: 62% }
 @media (max-width: 960px) {

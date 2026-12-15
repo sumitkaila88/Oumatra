@@ -62,18 +62,16 @@ export default function ProductsPage() {
           <div className="companies-wire__identity"><Image src={company.logo} alt={`${company.name} logo`} width={100} height={100}/><div><h2>{company.name}</h2><p>{company.descriptor}</p></div></div>
           <i className="companies-wire__accent" aria-hidden="true"/><p className="companies-wire__summary">{company.summary}</p>
           <ul>{company.features.map(([icon,label])=><li key={label}><LineIcon name={icon}/><span>{label}</span></li>)}</ul>
-          {company.name === "KLANS" && (
-            <div className="product-screens">
-              <Image src="/work/klans-0.jpg" alt="KLANS community discovery" width={600} height={1298} sizes="130px" />
-              <Image src="/work/klans-1.jpg" alt="KLANS notifications" width={600} height={1298} sizes="130px" />
-            </div>
-          )}
         </div>
         <div className="companies-wire__facts"><dl>{company.facts.map(([icon,label,value])=><div key={label}><LineIcon name={icon}/><dt>{label}</dt><dd>{label === "Website" ? <a href={company.href} target="_blank" rel="noopener noreferrer">{value}<span className="sr-only"> (opens in a new tab)</span></a> : value}</dd></div>)}</dl>
           {company.name === "KLANS" && (
             <div className="store-links">
-              <a href="https://apps.apple.com/app/klans/id6791215082">App Store ↗</a>
-              <a href="https://play.google.com/store/apps/details?id=com.klans.mobile">Google Play ↗</a>
+              <a href="https://apps.apple.com/app/klans/id6791215082">
+                <Image src="/stores/apple.svg" width={132} height={44} alt="Download KLANS on the App Store" />
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.klans.mobile">
+                <Image src="/stores/google.png" width={169} height={65} unoptimized alt="Get KLANS on Google Play" />
+              </a>
             </div>
           )}
           <a className="companies-wire__cta" href={company.href} target="_blank" rel="noopener noreferrer">{company.cta}<span aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span></a></div>
