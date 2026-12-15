@@ -22,7 +22,7 @@ export default function AboutPage() {
     </section>
 
     <section className="about-wire__why" aria-labelledby="why-title"><div className="frame about-wire__split">
-      <div><p className="eyebrow">Why we exist</p><h2 id="why-title"><span>Some ideas deserve the</span><span>chance to become more.</span></h2><p className="about-wire__body">We shape ideas with conviction. We build alongside<br className="about-wire__desktop-break" /> them with patience. And we give them the room<br className="about-wire__desktop-break" /> to become companies with identities and purposes<br className="about-wire__desktop-break" /> of their own.</p><p className="about-wire__cadence"><span>We create.</span><span>We nurture.</span><em>We build what lasts.</em></p></div>
+      <div><p className="eyebrow">Why we exist</p><h2 id="why-title"><span>Some ideas deserve the</span><span>chance to become more.</span></h2><p className="about-wire__body">We build and run our own products. Through OUMATRA Studio, we also work with businesses to design and launch applications for their customers and teams.</p><p className="about-wire__cadence"><span>We create.</span><span>We nurture.</span><em>We build what lasts.</em></p></div>
     </div></section>
 
     <section className="about-wire__presence" aria-labelledby="presence-title"><div className="frame about-wire__split">
@@ -30,6 +30,6 @@ export default function AboutPage() {
       <div><p className="eyebrow">Our presence</p><h2 id="presence-title">Registered at</h2><address>104-D, Palam Vihar<br />Near Sunny Sweets<br />Ambala Cantt</address><p className="about-wire__accent">Expanding to Gurgaon soon.</p></div>
     </div></section>
 
-    <section className="about-wire__promise" aria-labelledby="promise-title"><div className="about-wire__promise-rings" aria-hidden="true" /><div className="frame"><p className="eyebrow">Our promise</p><h2 id="promise-title">We build what<br />deserves to endure.</h2><nav aria-label="Continue exploring"><Link className="about-wire__primary" href="/companies">Our companies <span aria-hidden="true">→</span></Link><Link className="about-wire__secondary" href="/contact">Contact</Link></nav></div></section>
+    <section className="about-wire__promise" aria-labelledby="promise-title"><div className="about-wire__promise-rings" aria-hidden="true" /><div className="frame"><p className="eyebrow">Our promise</p><h2 id="promise-title">We build what<br />deserves to endure.</h2><nav aria-label="Continue exploring"><Link className="about-wire__primary" href="/products">Our products <span aria-hidden="true">→</span></Link><Link className="about-wire__secondary" href="/studio">Our studio</Link></nav></div></section>
   </main>;
 }

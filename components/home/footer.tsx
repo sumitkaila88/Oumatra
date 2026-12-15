@@ -36,7 +36,7 @@ export function Footer() {
 
         <div className="footer-reference__connect">
           <h2>Stay connected</h2>
-          <p>For company, partnership and general enquiries.</p>
+          <p>For projects, partnerships and general enquiries.</p>
           <a href={`mailto:${siteConfig.contactEmail}`} className="footer-reference__contact">
             <span>{siteConfig.contactEmail}</span><b aria-hidden="true">→</b>
           </a>
@@ -58,7 +58,7 @@ export function Footer() {
       <div className="footer-reference__strip">
         <div className="footer-reference__base frame">
           <div className="footer-reference__copyright"><small>© 2026 OUMATRA. All rights reserved.</small></div>
-          <p>One purpose. <i /> Many companies. <i /> Built for generations.</p>
+          <p>One purpose. <i /> Many products. <i /> Built for generations.</p>
         </div>
       </div>
     </footer>

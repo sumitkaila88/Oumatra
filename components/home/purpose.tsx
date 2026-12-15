@@ -10,7 +10,7 @@ export function Purpose() {
         </div>
 
         <div className="purpose-refined__copy">
-          <p>We give them the time, conviction and foundation to become companies that matter.</p>
+          <p>We give them the time, conviction and foundation to become products people rely on.</p>
           <p className="purpose-refined__cadence">
             <span>We create.</span>
             <span>We nurture.</span>

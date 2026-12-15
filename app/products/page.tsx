@@ -6,8 +6,8 @@ import { PurposeObject } from "@/components/brand/purpose-object";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Our Companies — OUMATRA" },
-  description: "Independent ideas, given the room to build identities and journeys of their own.",
+  title: { absolute: "Our Products — OUMATRA" },
+  description: "Explore KLANS for local communities and MEMRY for everyday memory.",
   alternates: { canonical: "/companies" },
 };
 
@@ -36,34 +36,47 @@ const companies = [
     name: "KLANS", descriptor: "Community", tone: "teal", logo: "/companies/klans-logo.png",
     summary: "A location-first community platform that helps people discover communities, activities and connections around them.",
     features: [["people","Communities"],["activity","Activities"],["posts","Posts"],["location","Local discovery"]] as const,
-    facts: [["status","Status","Beta"],["calendar","Planned public launch","October 2026"],["website","Website","https://klans.app/"]] as const,
-    href: siteConfig.companies.klans, cta: "Visit KLANS",
+    facts: [["status","Status","Live"],["activity","Available on","iOS and Android"],["website","Website","https://klans.app/"]] as const,
+    href: siteConfig.products.klans, cta: "Visit KLANS",
   },
   {
     name: "MEMRY", descriptor: "Life Intelligence", tone: "plum", logo: "/companies/memry-mark.png",
     summary: "Helping everyday life remember, understand and quietly work around you.",
     features: [["understand","Understand"],["organize","Organize"],["remind","Remind"],["assist","Assist"]] as const,
-    facts: [["status","Status","In development"],["calendar","Launch","TBD"],["website","Website","https://memry.homes/"]] as const,
-    href: siteConfig.companies.memry, cta: "Explore MEMRY",
+    facts: [["status","Status","In development"],["website","Website","https://memry.homes/"]] as const,
+    href: siteConfig.products.memry, cta: "Explore MEMRY",
   },
 ] as const;
 
-export default function CompaniesPage() {
+export default function ProductsPage() {
   return <main id="main-content" tabIndex={-1} className="companies-wire">
     <section className="companies-wire__hero" aria-labelledby="companies-title">
       <Image className="companies-wire__edge companies-wire__edge--left" src="/brand/about/about-hero-wave-left.svg" alt="" width={360} height={520} aria-hidden="true" />
       <Image className="companies-wire__edge companies-wire__edge--right" src="/brand/about/about-hero-wave-right.svg" alt="" width={360} height={520} aria-hidden="true" />
-      <div className="frame companies-wire__hero-grid"><div><p className="eyebrow">Our companies</p><h1 id="companies-title">Ideas, made real.</h1><SectionDivider /><p>Independent ideas, given the room to build<br />identities and journeys of their own.</p></div><div className="inner-purpose-visual"><PurposeObject /></div></div>
+      <div className="frame companies-wire__hero-grid"><div><p className="eyebrow">Our products</p><h1 id="companies-title">Ideas, made real.</h1><SectionDivider /><p>Discover the communities around you with KLANS<br /> or explore what’s next with MEMRY.</p></div><div className="inner-purpose-visual"><PurposeObject /></div></div>
     </section>
 
-    <section className="companies-wire__profiles" aria-label="OUMATRA companies"><div className="frame">
-      {companies.map((company) => <article className={`companies-wire__panel companies-wire__panel--${company.tone}`} key={company.name}>
+    <section className="companies-wire__profiles" aria-label="OUMATRA products"><div className="frame">
+      {companies.map((company) => <article id={company.name.toLowerCase()} className={`companies-wire__panel companies-wire__panel--${company.tone}`} key={company.name}>
         <div className="companies-wire__story">
           <div className="companies-wire__identity"><Image src={company.logo} alt={`${company.name} logo`} width={100} height={100}/><div><h2>{company.name}</h2><p>{company.descriptor}</p></div></div>
           <i className="companies-wire__accent" aria-hidden="true"/><p className="companies-wire__summary">{company.summary}</p>
           <ul>{company.features.map(([icon,label])=><li key={label}><LineIcon name={icon}/><span>{label}</span></li>)}</ul>
+          {company.name === "KLANS" && (
+            <div className="product-screens">
+              <Image src="/work/klans-0.jpg" alt="KLANS community discovery" width={600} height={1298} sizes="130px" />
+              <Image src="/work/klans-1.jpg" alt="KLANS notifications" width={600} height={1298} sizes="130px" />
+            </div>
+          )}
         </div>
-        <div className="companies-wire__facts"><dl>{company.facts.map(([icon,label,value])=><div key={label}><LineIcon name={icon}/><dt>{label}</dt><dd>{label === "Website" ? <a href={company.href} target="_blank" rel="noopener noreferrer">{value}<span className="sr-only"> (opens in a new tab)</span></a> : value}</dd></div>)}</dl><a className="companies-wire__cta" href={company.href} target="_blank" rel="noopener noreferrer">{company.cta}<span aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span></a></div>
+        <div className="companies-wire__facts"><dl>{company.facts.map(([icon,label,value])=><div key={label}><LineIcon name={icon}/><dt>{label}</dt><dd>{label === "Website" ? <a href={company.href} target="_blank" rel="noopener noreferrer">{value}<span className="sr-only"> (opens in a new tab)</span></a> : value}</dd></div>)}</dl>
+          {company.name === "KLANS" && (
+            <div className="store-links">
+              <a href="https://apps.apple.com/app/klans/id6791215082">App Store ↗</a>
+              <a href="https://play.google.com/store/apps/details?id=com.klans.mobile">Google Play ↗</a>
+            </div>
+          )}
+          <a className="companies-wire__cta" href={company.href} target="_blank" rel="noopener noreferrer">{company.cta}<span aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span></a></div>
       </article>)}
     </div></section>
 

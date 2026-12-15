@@ -11,7 +11,7 @@ export const siteConfig = {
   name: "OUMATRA",
   url: "https://oumatra.com",
   contactEmail: "founders@oumatra.com",
-  companies: {
+  products: {
     klans: "https://klans.app/",
     memry: "https://memry.homes/",
   },
@@ -20,7 +20,8 @@ export const siteConfig = {
 
 export const primaryNavigation = [
   ["About", "/about"],
-  ["Companies", "/companies"],
+  ["Products", "/products"],
+  ["Studio", "/studio"],
   ["Contact", "/contact"],
 ] as const;
 

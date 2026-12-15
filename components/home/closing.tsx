@@ -5,11 +5,11 @@ export function Closing() {
     <section className="closing-content closing-refined" id="contact" aria-labelledby="closing-content-title">
       <div className="closing-refined__layout frame">
         <div className="closing-refined__content">
-          <h2 id="closing-content-title">What begins as an idea can become something that outlives the moment.</h2>
-          <p className="closing-refined__line">We build what deserves to endure.</p>
+          <h2 id="closing-content-title">Have something worth building?</h2>
+          <p className="closing-refined__line">Tell us what you have in mind.</p>
           <nav aria-label="Closing navigation">
             <Link href="/about">About OUMATRA <span aria-hidden="true">→</span></Link>
-            <Link href="/contact">Contact <span aria-hidden="true">→</span></Link>
+            <Link href="/contact">Start a conversation <span aria-hidden="true">→</span></Link>
           </nav>
         </div>
       </div>
