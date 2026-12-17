@@ -34,7 +34,13 @@ const nextConfig: NextConfig = {
     return [{ source: "/companies", destination: "/products", permanent: true }];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: [...securityHeaders] }];
+    const headers = [...securityHeaders];
+    return [{
+      source: "/(.*)",
+      headers: process.env.VERCEL_ENV === "preview"
+        ? [...headers, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
+        : headers,
+    }];
   },
 };
 

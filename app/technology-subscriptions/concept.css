@@ -1,0 +1,463 @@
+.ts {
+  --deep: #103c44;
+  --muted: #425e63;
+  --paper: #faf9f6;
+  --rule: #c9d5d1;
+  --display: var(--font-source-serif), Georgia, serif;
+  color: var(--deep);
+  background: var(--paper);
+  font:
+    500 1rem/1.65 var(--font-manrope),
+    sans-serif;
+  padding-top: 5rem;
+}
+.ts .wrap {
+  width: min(1200px, 90%);
+  margin: auto;
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+.ts .intro {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  gap: 5%;
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.ts .ecosystem {
+  width: 100%;
+  fill: var(--deep);
+  box-shadow: 0 24px 46px -26px #103c4466;
+  border-radius: 6%;
+}
+.ts :is(h1, h2) {
+  font: 400 clamp(2.25rem, 4vw, 3.7rem)/1.09 var(--display);
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+  max-width: 23ch;
+  margin-bottom: 1.6rem;
+}
+.ts h1 {
+  font-size: clamp(3rem, 5.15vw, 4.85rem);
+  line-height: 1.03;
+  text-wrap: balance;
+}
+.ts em {
+  color: var(--plum);
+}
+.ts h3,
+.ts .minor {
+  font: 550 clamp(1.35rem, 2vw, 1.7rem)/1.2 var(--display);
+  letter-spacing: -0.025em;
+}
+.ts p {
+  color: var(--muted);
+  max-width: 72ch;
+  margin-block: 1rem;
+}
+.ts p.kicker {
+  font-size: 0.73rem;
+  line-height: 1.65;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  color: #873b38;
+  margin: 0 0 1.25rem;
+}
+.ts .price {
+  font-size: 1.14rem;
+  color: inherit;
+  margin: 1.5rem 0;
+}
+.ts strong {
+  font-weight: 800;
+}
+.ts .actions,
+.ts .switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.ts .cta,
+.ts button {
+  font:
+    700 0.9rem/1.4 var(--font-manrope),
+    sans-serif;
+  cursor: pointer;
+  min-height: 46px;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.ts .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.92rem 1.35rem;
+  border-radius: 2rem;
+  background: var(--deep);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+.ts .cta.outline {
+  background: transparent;
+  color: var(--deep);
+  outline: 1px solid var(--deep);
+  outline-offset: -1px;
+}
+.ts .cta:hover {
+  background: var(--plum);
+  color: white;
+}
+.ts :is(button, a, summary, input, textarea, select):focus-visible {
+  outline: 3px solid #a44220;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ts small {
+  display: block;
+  font-size: 0.84rem;
+  margin-top: 1.1rem;
+  color: var(--muted);
+}
+.ts .tint {
+  background: #edf1ed;
+}
+.ts .dark,
+.ts .featured,
+.ts aside {
+  background: var(--deep);
+  color: white;
+  --muted: #d0e0de;
+  --rule: #547379;
+}
+.ts :is(.dark, aside) :is(em, .kicker) {
+  color: #ffc09e;
+}
+.ts .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.ts .comparison {
+  margin: 2.5rem 0;
+  gap: 2rem;
+}
+.ts .comparison > div {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.7rem;
+}
+.ts .comparison strong {
+  display: block;
+  font-size: 1.35rem;
+  margin-top: 0.75rem;
+}
+.ts .comparison > div:last-child strong {
+  color: #a0e6d3;
+}
+.ts .comparison + p {
+  font-size: 0.9rem;
+  max-width: 105ch;
+}
+.ts .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+.ts article,
+.ts aside {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.35rem, 2.5vw, 2.5rem);
+  border-radius: 1.3rem;
+  gap: 1rem;
+}
+.ts article {
+  background: white;
+  border: 1px solid var(--rule);
+}
+.ts article p,
+.ts aside p {
+  margin: 0;
+}
+.ts article svg {
+  width: 2rem;
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 1rem;
+}
+.ts article strong,
+.ts article .cta {
+  margin-top: auto;
+}
+.ts .switch {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 0.25rem;
+  border-radius: 2rem;
+  width: fit-content;
+  gap: 0;
+}
+.ts .switch button {
+  padding: 0.7rem 1.1rem;
+  border-radius: 2rem;
+}
+.ts [aria-pressed="true"] {
+  background: var(--deep);
+  color: white;
+}
+.ts [aria-pressed="false"]:hover {
+  background: #d7e6e0;
+  color: var(--deep);
+}
+.ts b {
+  font: 500 clamp(1.85rem, 3.1vw, 2.9rem)/1.2 var(--display);
+  letter-spacing: -0.04em;
+}
+.ts li {
+  list-style: none;
+}
+.ts ul li {
+  margin-block: 0.5rem;
+  font-size: 0.94rem;
+}
+.ts ul li::before {
+  content: "✓";
+  margin-right: 0.6rem;
+}
+.ts :is(.featured, aside) .cta,
+.ts .timeline [aria-pressed="true"] {
+  background: #ffcca9;
+  color: #15383e;
+}
+.ts :is(.featured, aside) .cta:hover {
+  background: white;
+}
+.ts label,
+.ts legend {
+  display: block;
+  font-weight: 700;
+  font-size: 0.93rem;
+}
+.ts fieldset {
+  min-width: 0;
+  margin-top: 1.6rem;
+}
+.ts legend {
+  margin-bottom: 0.6rem;
+}
+.ts :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  font:
+    500 1rem/1.5 var(--font-manrope),
+    sans-serif;
+  color: inherit;
+  background: white;
+  border: 1px solid #728586;
+  border-radius: 0.55rem;
+  padding: 0.7rem;
+  margin: 0.4rem 0 1rem;
+}
+.ts .choice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 1rem 0;
+  gap: 0.8rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--rule);
+}
+.ts input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--deep);
+}
+.ts .choice small,
+.ts aside small,
+.ts aside .kicker {
+  margin: 0;
+}
+.ts aside hr {
+  border-color: var(--rule);
+}
+.ts aside div p {
+  margin-top: 0.8rem;
+}
+.ts aside {
+  overflow-wrap: anywhere;
+}
+.ts .timeline {
+  display: flex;
+  margin: 2.25rem 0;
+  border-block: 1px solid var(--rule);
+}
+.ts .timeline button {
+  flex: 1;
+  padding: 1rem 0.2rem;
+}
+.ts .stage ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ts .stage li {
+  border: 1px solid var(--rule);
+  padding: 0.45rem 0.9rem;
+  border-radius: 3rem;
+  margin: 0;
+}
+.ts .industries button,
+.ts dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ts .industries article {
+  background: #f2e8e5;
+  border: 0;
+  gap: 1.5rem;
+}
+.ts .industries h3 {
+  font-size: 2.2rem;
+}
+.ts .steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.ts .steps li {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+.ts .steps span {
+  display: block;
+  color: var(--plum);
+  margin-bottom: 1.5rem;
+  font-weight: 750;
+}
+.ts dd {
+  white-space: nowrap;
+  font-weight: bold;
+}
+.ts details {
+  border-bottom: 1px solid var(--rule);
+}
+.ts summary {
+  padding-block: 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+.ts summary::marker {
+  color: var(--plum);
+}
+.ts #feedback a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .ts .cards,
+  .ts .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts #plans .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .ts #plans article {
+    padding: 1.15rem;
+  }
+}
+@media (max-width: 820px) {
+  .ts .intro,
+  .ts .pair,
+  .ts #plans .cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .ts .wrap {
+    width: min(90%, 620px);
+  }
+  .ts .ecosystem {
+    max-width: 500px;
+    justify-self: center;
+  }
+  .ts #plans article {
+    padding: 1.6rem;
+  }
+  .ts h1 {
+    font-size: clamp(2.6rem, 9vw, 4rem);
+  }
+}
+@media (max-width: 560px) {
+  .ts .cards,
+  .ts .steps {
+    grid-template-columns: 1fr;
+  }
+  .ts .switch button {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.82rem;
+  }
+  .ts .choice {
+    gap: 0.55rem;
+  }
+  .ts .choice small {
+    font-size: 0.78rem;
+  }
+  .ts .timeline button {
+    font-size: 0.8rem;
+    padding: 0.8rem 0.3rem;
+  }
+  .ts .actions .cta {
+    width: 100%;
+  }
+  .ts .intro {
+    padding-top: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts * {
+    transition: none;
+  }
+}
+
+.ts .running-total {
+  display: none;
+}
+.ts .builder > div {
+  min-width: 0;
+}
+.ts .builder textarea {
+  margin: 0.8rem 0;
+}
+@media (max-width: 820px) {
+  .ts .running-total {
+    display: flex;
+    position: sticky;
+    top: 4.65rem;
+    justify-content: space-between;
+    background: var(--deep);
+    color: white;
+    padding: 0.8rem 1rem;
+    border-radius: 0.65rem;
+    margin-bottom: 1rem;
+    z-index: 1;
+    font-size: 0.9rem;
+  }
+  .ts .builder :is(select, input, button, textarea) {
+    scroll-margin-top: 5rem;
+  }
+}

@@ -22,6 +22,7 @@ export const primaryNavigation = [
   ["About", "/about"],
   ["Products", "/products"],
   ["Studio", "/studio"],
+  ["Technology Subscriptions", "/technology-subscriptions"],
   ["Contact", "/contact"],
 ] as const;
 

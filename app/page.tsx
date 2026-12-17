@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Companies } from "@/components/home/companies";
 import { Studio } from "@/components/studio";
 import { Closing } from "@/components/home/closing";
@@ -13,6 +14,18 @@ export default function Home() {
       <Hero />
       <Companies />
       <Studio />
+      <section className="subscription-promo" aria-labelledby="subscription-promo-title">
+        <div className="frame">
+          <div>
+            <p>Technology subscriptions · Concept preview</p>
+            <h2 id="subscription-promo-title">Your business evolves.<br /><em>Your technology should too.</em></h2>
+          </div>
+          <div>
+            <span>Explore a monthly plan for your website, apps and AI tools, with ongoing improvements as your business grows.</span>
+            <Link href="/technology-subscriptions">Explore the concept <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </section>
       <Purpose />
       <Values />
       <Origin />
