@@ -8,10 +8,12 @@ Open the deployment URL in a signed-out browser first. If Vercel requires authen
 
 [Deployment-specific sharing guide](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/sharable-links)
 
-## Validation
+## V2 walkthrough
 
-Ask reviewers to compare monthly and annual pricing, load an industry example and change the tier. Check whether they understand ongoing allowances, quote-only work and cancellation risks. The optional feedback form downloads a local text file. Reviewers decide whether to attach it to an email to founders@oumatra.com. There is no server submission, persistence, payment or account creation.
+Use fictional data throughout. Compare the four prepaid periods, regular and founding scenarios, then change commerce and verify website compatibility. Add a kit and compare the first payment with renewal. Try an industry example and identify which work still needs manual review.
 
-The 10% discount applies to the website only. Standard booking support is included with Growth. Other booking work and bespoke development require a quote. The business dashboard assumes distinct CRM and workflow functionality beyond website analytics. Validate add-on overlap, delivery margins, credit allowances, third-party costs, data handling, ownership, code buyout, migration and exit terms before offering plans.
+Follow the calculator link to /technology-subscriptions/rfp. Review and edit an answer, confirm local export and inspect the JSON draft. The snapshot is separate from edits to the brief. No answers are submitted. The customer documentation centre at /technology-subscriptions/guide contains twenty searchable drafts. Reviewers can download a feedback text file locally.
+
+The working name is configured in lib/site.ts. Proposed rates and estimate logic live in app/technology-subscriptions/model.ts. The introductory rate applies to the annual website base in year one only. Shorter cycles use separate rates. The tax estimate is illustrative. No contracts, payments, storage or customer intake are enabled.
 
 Run npm run lint, npx tsc --noEmit, npm run build and, with Node 22.18 or newer, node --test scripts/subscription-estimates.test.mjs.

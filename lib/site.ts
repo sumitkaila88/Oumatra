@@ -18,11 +18,13 @@ export const siteConfig = {
   socialLinks,
 } as const;
 
+export const conceptName = "Technology subscriptions"; // Working label pending founder review
+
 export const primaryNavigation = [
   ["About", "/about"],
   ["Products", "/products"],
   ["Studio", "/studio"],
-  ["Technology Subscriptions", "/technology-subscriptions"],
+  [conceptName, "/technology-subscriptions"],
   ["Contact", "/contact"],
 ] as const;
 

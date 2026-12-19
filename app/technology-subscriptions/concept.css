@@ -461,3 +461,270 @@
     scroll-margin-top: 5rem;
   }
 }
+.ts .subnav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  width: min(1200px, 90%);
+  margin: auto;
+  padding: 1rem 0;
+  border-block: 1px solid var(--rule);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ts .subnav a:first-child {
+  margin-right: auto;
+  color: var(--plum);
+}
+.ts .subnav a:hover,
+.ts .brief a:not(.cta),
+.ts .library article a,
+.ts .reset {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ts .showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin: 2.5rem 0;
+}
+.ts .showcase > div {
+  aspect-ratio: 1.13;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  padding: 7%;
+  overflow: hidden;
+  border-radius: 1rem;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.ts .showcase span {
+  font-size: 3.3cqw;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.ts .showcase strong {
+  font:
+    400 15cqw/0.97 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.ts .showcase svg {
+  position: absolute;
+  z-index: -1;
+}
+.ts .atelier {
+  background: #f4ece0;
+  color: #412c29;
+}
+.ts .atelier svg {
+  width: 53%;
+  bottom: 0;
+  right: 0;
+}
+.ts .tea {
+  background: #225441;
+  color: #ffeabd;
+  align-items: center !important;
+  text-align: center;
+}
+.ts .tea svg {
+  top: 14%;
+  width: 75%;
+}
+.ts .tea strong {
+  font-size: 10cqw;
+  font-style: italic;
+  margin-top: 44%;
+}
+.ts .kinetic {
+  color: #fff;
+  background: #4536b2;
+}
+.ts .kinetic strong {
+  font:
+    italic 800 17cqw/0.88 var(--font-manrope),
+    sans-serif;
+  margin-bottom: 16%;
+}
+.ts .kinetic svg {
+  right: -21%;
+  bottom: 4%;
+  width: 88%;
+}
+.ts .offer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  background: #f5e9df;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 2.5rem;
+  border-radius: 1.5rem;
+}
+.ts .offer h3 {
+  font-size: 2rem;
+}
+.ts .builder aside {
+  font-size: 0.91rem;
+  gap: 0.75rem;
+}
+.ts .builder dl div {
+  padding: 0.55rem 0;
+}
+.ts .builder legend {
+  font: 500 1.55rem var(--display);
+}
+.ts .builder fieldset {
+  margin: 0 0 1.8rem;
+}
+.ts .builder small {
+  margin-bottom: 0.85rem;
+}
+.ts .builder label.choice {
+  grid-template-columns: auto 1fr;
+}
+.ts .builder aside summary::marker {
+  color: white;
+}
+.ts .steps {
+  grid-template-columns: repeat(5, 1fr);
+}
+.ts .steps h3 {
+  font-size: 1.32rem;
+}
+.ts .dark .cta {
+  background: #ffcca9;
+  color: var(--deep);
+}
+.ts .brief {
+  max-width: 760px;
+  overflow-wrap: anywhere;
+}
+.ts .brief article,
+.ts .library {
+  margin-top: 2rem;
+}
+.ts .brief .actions button:not(.cta) {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+}
+.ts .brief .choice {
+  grid-template-columns: auto 1fr;
+}
+.ts .brief button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ts pre {
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+}
+.ts .library {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) 2.3fr;
+  gap: 3rem;
+  align-items: start;
+}
+.ts .library nav {
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100svh - 8rem);
+  overflow: auto;
+  padding: 0.5rem;
+}
+.ts .library nav a {
+  display: block;
+  padding: 0.7rem 0.3rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+.ts .library nav a:hover,
+.ts .library article:target {
+  background: #ecf2ed;
+}
+.ts .library article {
+  margin-bottom: 1rem;
+}
+.ts .library .actions {
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--plum);
+}
+@media (min-width: 1001px) {
+  .ts .builder aside {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100svh - 6.5rem);
+    overflow: auto;
+  }
+}
+@media (max-width: 1050px) {
+  .ts .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 820px) {
+  .ts .subnav a:first-child {
+    width: 100%;
+  }
+  .ts .showcase,
+  .ts .offer,
+  .ts .library {
+    grid-template-columns: 1fr;
+  }
+  .ts .showcase {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+  .ts .library nav {
+    position: static;
+    max-height: 48svh;
+  }
+  .ts .subnav {
+    gap: 0.6rem 1rem;
+  }
+  .ts .intro h1 {
+    font-size: clamp(2.35rem, 9vw, 4rem);
+  }
+}
+@media (max-width: 520px) {
+  .ts .steps {
+    grid-template-columns: 1fr;
+  }
+  .ts .subnav {
+    font-size: 0.8rem;
+  }
+  .ts .builder dl div {
+    flex-wrap: wrap;
+  }
+  .ts .builder aside {
+    padding: 1.1rem;
+  }
+  .ts .running-total {
+    font-size: 0.82rem;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+}
+
+.ts .intro h1 em {
+  display: block;
+}
+.ts :is(.builder, .brief) :is(textarea, input, select) {
+  scroll-margin-top: 10rem;
+}
+.ts .builder aside summary:focus-visible {
+  outline: 2px solid white;
+}
+.ts .builder aside [data-total] {
+  color: #ffcca9;
+}
+.ts .builder aside dl div:has([data-total]) {
+  font-weight: 800;
+}

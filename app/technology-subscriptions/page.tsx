@@ -1,258 +1,275 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { conceptName } from "@/lib/site";
 import { Illustration } from "./illustration";
-import { Explorer } from "./explorer";
-import { money, options, plans } from "./model";
-import "./concept.css";
+import { Explorer, Journey, Industries } from "./explorer";
+import { Feedback } from "./feedback";
+import { catalogue } from "./catalogue";
+import { base, common, estimate, kitItems, kits, money, plans, policy, root } from "./model";
 
-export const metadata: Metadata = {
-  title: "Technology Subscriptions — Concept Preview",
-  description:
-    "Explore proposed monthly plans for websites, mobile apps, business software and AI. Build an estimate and share feedback with OUMATRA.",
-  alternates: { canonical: "/technology-subscriptions" },
-  robots: { index: false, follow: false },
-};
-
-const services = [
-  [
-    "Websites",
-    plans.Starter.price,
-    "Business websites, portfolios, landing pages and professional service sites.",
-    "M3 5h26v22H3zM3 11h26M7 8h1m3 0h1",
-  ],
-  [
-    "E-commerce",
-    options.store.price,
-    "Online stores with product catalogues, payment integrations and order management.",
-    "M5 10h22l2 18H3zM11 14V8a5 5 0 0 1 10 0v6",
-  ],
-  [
-    "Mobile Applications",
-    options.mobile.price,
-    "Standardised, branded iOS and Android apps for business teams and customer engagement.",
-    "M10 2h12q3 0 3 3v22q0 3-3 3H10q-3 0-3-3V5q0-3 3-3M14 25h4",
-  ],
-  [
-    "Business Software",
-    options.dashboard.price,
-    "CRM, internal dashboards, workflow management and business automation.",
-    "M3 4h11v14H3zM18 4h11v8H18zM3 22h11v6H3zM18 16h11v12H18z",
-  ],
-  [
-    "AI Solutions",
-    options.chatbot.price,
-    "AI chatbots, knowledge assistants, document intelligence and workflow automation.",
-    "M14 3Q15 16 27 17Q15 18 14 30Q13 18 1 17Q13 16 14 3ZM26 2v8m-4-4h8",
-  ],
-  [
-    "Custom Development",
-    null,
-    "Dedicated development capacity for complex applications, custom integrations and continuous product engineering.",
-    "M10 8l-8 8 8 8M22 8l8 8-8 8M19 4l-6 24",
-  ],
-] as const;
-
+export const metadata = { title: conceptName + " · Founder preview", alternates: { canonical: root } };
+const standard = estimate(base),
+  offer = estimate({ ...base, founding: true });
 const steps = [
-  ["Tell us about your business", "Share your requirements, goals and the tools you already use."],
-  ["Choose your subscription", "Match a plan to your needs and agree on scope and allowances."],
-  [
-    "We build and launch",
-    "Professional engineers use AI-assisted development and check quality before launch.",
-  ],
-  ["Keep evolving", "Request improvements, add capabilities and upgrade as your business grows."],
+  ["Explore", "Compare website plans and specialist services."],
+  ["Share requirements", "Prepare a request for proposal (RFP). This preview exports a local file only."],
+  ["Founder review", "The founder reads the brief and asks about missing details."],
+  ["Assess feasibility", "Confirm dependencies, capacity, scope and timing."],
+  ["Personal proposal", "The founder estimates work manually and presents costs and exclusions."],
+  ["Design concepts", "Explore a direction built around your customers and brand."],
+  ["Approval", "Approve the design, delivery criteria and terms."],
+  ["Activation", "Start the agreed subscription after approval."],
+  ["Build and release", "Develop, test, obtain acceptance and deploy."],
+  ["Ongoing care", "Maintain the service and agree on improvements."],
 ];
-const credits = [
-  ["Update text or images", 1],
-  ["Add a section", 2],
-  ["Add a website page", 5],
-  ["Add an enquiry form", 5],
-  ["Integrate appointment booking", 15],
-  ["Integrate a payment gateway", 20],
-];
-const questions = [
-  [
-    "Why subscribe instead of purchasing a website?",
-    "Monthly payments spread the initial cost and cover ongoing care. Buying outright may cost less over time, especially if you rarely need changes.",
-  ],
-  [
-    "What happens if I cancel?",
-    "We’re evaluating notice periods, data export, migration support and when hosting would end. No cancellation policy has been set.",
-  ],
-  [
-    "Will I own my website and source code?",
-    "You would retain your data and domain. Code ownership and a possible buyout are under review. A subscription would not automatically transfer the source code.",
-  ],
-  [
-    "Is hosting included?",
-    "All proposed website tiers include managed hosting and SSL. Exceptional traffic or storage could cost extra.",
-  ],
-  [
-    "Can I use my existing domain?",
-    "Yes. The proposal includes connecting your domain. Registration and renewal would remain separate.",
-  ],
-  [
-    "Can I upgrade my website to a mobile application?",
-    "We could add a branded app alongside your site after assessing which data and workflows can be reused. Custom features need a quote.",
-  ],
-  [
-    "Are all development changes included?",
-    "Each plan allows a defined number of minor changes each month. Larger work would be scoped and approved separately.",
-  ],
-  [
-    "Is my website developed entirely by AI?",
-    "No. Engineers would guide the design, development, testing and release, using AI to assist them.",
-  ],
-  [
-    "Can you build a completely custom application?",
-    "We’re exploring dedicated engineering capacity under a tailored subscription, subject to feasibility and a separate estimate.",
-  ],
-  [
-    "Are there additional charges?",
-    "Domain registration, premium integrations, third-party fees, exceptional usage and work beyond your allowance may cost extra. We propose agreeing costs before work begins.",
-  ],
-  [
-    "Is this service currently available?",
-    "No. This is a concept for market validation. You can explore an estimate and prepare feedback, but you can’t subscribe or pay.",
-  ],
-];
-
-export default function Concept() {
+export default function Page() {
   return (
-    <main className="ts" id="main-content" tabIndex={-1}>
+    <>
       <section className="wrap intro">
         <div>
-          <p className="kicker">Technology subscriptions · Concept preview</p>
+          <p className="kicker">Founder preview · Proposed offering</p>
           <h1>
-            Why buy technology when you can <em>subscribe to it?</em>
+            Your business evolves. <em>Your technology should too.</em>
           </h1>
           <p>
-            Get professionally developed websites, mobile apps, business software and AI solutions through
-            simple monthly subscriptions. No massive upfront development bills. No complicated technology
-            management. Just technology that grows with your business.
+            A website designed for your business, with engineering and care on subscription. Start with one
+            page and add a store, an app or automation as your needs change.
           </p>
           <p className="price">
-            Websites starting at <strong>₹999/month</strong>
+            From <strong>{money(standard.monthly)}/month</strong> effective · {money(standard.subscription)}{" "}
+            prepaid annually before GST.
           </p>
           <div className="actions">
-            <a className="cta" href="#plans">
-              Explore Plans <span aria-hidden="true">↓</span>
+            <a href="#builder" className="cta">
+              Build your estimate ↓
             </a>
-            <a className="cta outline" href="#builder">
-              Build Your Subscription
+            <a className="cta outline" href="#design">
+              Explore designs
             </a>
           </div>
-          <small>Proposed pricing for feedback only. No subscriptions are available yet.</small>
+          <small>For feedback only. All prices and terms await approval. No sales or sign-ups.</small>
         </div>
         <Illustration />
       </section>
-      <section className="dark">
+      <section id="design" className="dark">
         <div className="wrap">
-          <p className="kicker">Two ways to fund a website</p>
+          <p className="kicker">Original design at every tier</p>
           <h2>
-            Subscribe to technology. <em>Not development bills.</em>
+            One engineering foundation. <em>Different identities.</em>
           </h2>
-          <div className="pair comparison">
-            <div>
-              <h3>Traditional development</h3>
-              <strong>₹30,000 upfront</strong>
-              <p>
-                A large initial build cost, plus separate hosting and maintenance. Each change can cost extra.
-                Depending on one developer can complicate upgrades.
-              </p>
+          <p>
+            We begin with your audience, content and visual direction. Behind the scenes, we reuse headless
+            components for tasks like publishing and booking. Every layout is designed for its business,
+            including the entry plan. We don’t start with a finished website template.
+          </p>
+          <div className="showcase">
+            <div className="atelier">
+              <span>FORM / 08 &nbsp; &nbsp; &nbsp; Architecture</span>
+              <strong>
+                Space
+                <br />
+                to live.
+              </strong>
+              <svg viewBox="0 0 240 260" aria-hidden="true">
+                <path fill="#bd8965" d="M0 80L160 0v260H0z" />
+                <path fill="#80513f" d="M160 0l80 62v198h-80" />
+                <path fill="#f2c691" d="M16 260V142a65 65 0 0 1 130 0v118" />
+                <path fill="#553d35" d="M47 260V154a49 49 0 0 1 99 0v106" />
+                <path fill="#edbf91" d="M0 232h170v28H0" />
+                <path fill="#c09071" d="M0 240h190v20H0" />
+                <path fill="#f8dbb3" d="M0 249h218v11H0" />
+              </svg>
+              <span>View projects ↗</span>
             </div>
-            <div>
-              <h3>OUMATRA subscription</h3>
-              <strong>₹999/month</strong>
-              <p>
-                Predictable pricing with managed hosting, maintenance and a defined allowance for ongoing
-                improvements. Upgrade as your business grows.
-              </p>
+            <div className="tea">
+              <span>HARVEST &nbsp; / &nbsp; SMALL BATCH TEA</span>
+              <svg viewBox="0 0 300 160" aria-hidden="true">
+                <ellipse cx="150" cy="135" rx="117" ry="15" fill="#183f32" />
+                {[0, 1, 2].map((i) => (
+                  <g
+                    key={i}
+                    transform={`translate(${37 + i * 77},${i === 1 ? 6 : 26}) rotate(${(i - 1) * 9} 34 110)`}
+                  >
+                    <rect width="69" height="112" rx="9" fill={["#f5bd71", "#d6e5af", "#efa791"][i]} />
+                    <path d="M1 15h67M0 93h69" stroke="#33563e" />
+                    <circle cx="34" cy="48" r="18" fill="#254635" />
+                    <path d="M34 59Q14 31 34 47Q56 26 34 59" fill="#fdeaca" />
+                    <text x="34" y="80" textAnchor="middle" fill="#254635" fontFamily="Georgia" fontSize="11">
+                      {["Spice", "Meadow", "Bloom"][i]}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+              <strong>Steep slowly.</strong>
+              <span>Shop the collection →</span>
+            </div>
+            <div className="kinetic">
+              <span>KINETIC &nbsp; / &nbsp; RUN CLUB</span>
+              <strong>
+                MOVE
+                <br />
+                AS ONE.
+              </strong>
+              <svg viewBox="0 0 320 180" aria-hidden="true">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <ellipse
+                    key={i}
+                    cx={120 + i * 9}
+                    cy={90 - i * 2}
+                    rx="110"
+                    ry="50"
+                    transform="rotate(-32 160 90)"
+                    fill="none"
+                    stroke="#ddfc62"
+                    strokeWidth="3"
+                  />
+                ))}
+              </svg>
+              <span>Next run &nbsp; Saturday 06.30 ↗</span>
             </div>
           </div>
-          <p>
-            Illustration only. At ₹999 a month, the subscription totals ₹11,988 in year one and ₹30,969 after
-            31 months, exceeding the one-time build cost. Actual scope and running costs may differ.
-          </p>
+          <small>Fictional design studies for an architecture studio, a tea shop and a running club.</small>
         </div>
       </section>
-      <section className="wrap">
-        <p className="kicker">Six starting points</p>
-        <h2>Explore technology subscriptions</h2>
+      <section className="wrap" id="plans">
+        <p className="kicker">Proposed annual prepayment · GST extra</p>
+        <h2>Choose a website foundation</h2>
+        <p>
+          Static sites suit content that changes occasionally. A CMS gives your team publishing access.{" "}
+          {common} are included across all three tiers.
+        </p>
         <div className="cards">
-          {services.map(([name, price, detail, path]) => (
-            <article key={name}>
-              <svg viewBox="0 0 32 32" aria-hidden="true">
-                <path d={path} />
-              </svg>
-              <h3>{name}</h3>
-              <p>{detail}</p>
-              <strong>{price ? `From ${money(price)}/month` : "Tailored subscription"}</strong>
+          {plans.map((p, i) => (
+            <article key={p.name} className={i === 1 ? "featured" : ""}>
+              <h3>{p.name}</h3>
+              <div>
+                <b>{money(p.price)}</b> /month
+              </div>
+              <strong>{money(p.price * 12)} prepaid annually</strong>
+              <p>{p.detail}</p>
+              <ul>
+                <li>{p.pages === 1 ? "One page" : "Up to " + p.pages + " pages"}</li>
+                <li>
+                  {p.rounds} initial revision {p.rounds === 1 ? "round" : "rounds"}
+                </li>
+                <li>
+                  {p.visits.toLocaleString("en-IN")} visits/month · {p.gb} GB
+                </li>
+                <li>{p.minutes} min of edits per month</li>
+              </ul>
             </article>
           ))}
         </div>
-        <p>All prices are indicative and subject to scope, feasibility and commercial validation.</p>
+        <p>
+          Email support on business days with a proposed two-business-day first response. Unused edit time
+          expires monthly. Extra work needs approval.
+        </p>
+        <div className="offer">
+          <div>
+            <p className="kicker">Proposed founding offer · Year one</p>
+            <h3>{money(offer.monthly)}/month effective</h3>
+            <p>
+              {money(offer.subscription)} prepaid for 12 months. The entry plan renews at the applicable
+              regular price, currently modelled at {money(standard.subscription)}/year. GST extra.
+            </p>
+          </div>
+          <p>
+            {policy.discount}% off the first year of annual website service for the first {policy.cohort}{" "}
+            paying customers, subject to approval. The launch kit, premium integrations, add-ons and
+            third-party costs are excluded.
+          </p>
+        </div>
       </section>
-      <Explorer>
-        <section className="wrap">
-          <p className="kicker">How it works</p>
-          <h2>From first conversation to ongoing care</h2>
-          <ol className="steps">
-            {steps.map(([step, detail], i) => (
-              <li key={step}>
-                <span>0{i + 1}</span>
-                <h3>{step}</h3>
-                <p>{detail}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="tint">
-          <div className="wrap pair">
-            <div>
-              <p className="kicker">Development credits</p>
-              <h2>What counts as a change?</h2>
-              <p>
-                We’re exploring credits so you could see how much work a request uses before approving it.
-                These examples are illustrative. Monthly credit limits and how they relate to minor changes
-                are still open.
-              </p>
-            </div>
-            <dl>
-              {credits.map(([task, n]) => (
-                <div key={task}>
-                  <dt>{task}</dt>
-                  <dd>
-                    {n} {n === 1 ? "credit" : "credits"}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-        <section className="wrap pair">
+      <section className="tint" id="catalogue">
+        <div className="wrap pair">
           <div>
-            <p className="kicker">Ownership and transparency</p>
-            <h2>Your data. Your domain.</h2>
+            <p className="kicker">Service catalogue</p>
+            <h2>Where a website can take you</h2>
             <p>
-              Under the proposed model, you would own your business data and domains. We would define
-              development allowances, explain monthly costs, offer flexible upgrades and ask for approval
-              before charging for extra work.
-            </p>
-            <p>
-              Detailed ownership, cancellation, minimum commitments, source-code buyout and migration options
-              are still being evaluated.
+              Open a capability to see what it depends on, where it runs and what a provider might charge.
+              Specialist applications need a separate founder review.
             </p>
           </div>
           <div>
-            <h2 className="minor">Frequently asked questions</h2>
-            {questions.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
+            {catalogue.map(([name, level, needs, infra, fees, rate]) => (
+              <details key={name}>
+                <summary>{name}</summary>
+                <p>
+                  <strong>
+                    {level} · {rate}
+                  </strong>
+                </p>
+                <p>
+                  Requires {needs}.<br />
+                  Infrastructure — {infra}.<br />
+                  Supplier costs — {fees}.
+                </p>
               </details>
             ))}
           </div>
-        </section>
-      </Explorer>
-    </main>
+        </div>
+      </section>
+      <section className="wrap" id="kit">
+        <p className="kicker">Optional · One-time creation fee</p>
+        <h2>Business Launch Kit</h2>
+        <div className="cards">
+          {kits.slice(1).map((k, i) => (
+            <article key={k.name}>
+              <h3>{k.name}</h3>
+              <b>
+                {money(k.fee)}
+                {i === 2 ? "+" : ""}
+              </b>
+              <ul>
+                {i > 0 && <li>Everything in {kits[i].name}</li>}
+                {kitItems.slice(kits[i].count, k.count).map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p>
+          GST extra. Registration, renewals, mailbox subscriptions and licensed assets are separate supplier
+          costs. Confirm the deliverables before work begins.
+        </p>
+      </section>
+      <div className="tint">
+        <Explorer />
+      </div>
+      <Journey />
+      <Industries />
+      <section className="wrap">
+        <p className="kicker">Proposed customer journey</p>
+        <h2>From brief to ongoing care</h2>
+        <ol className="steps">
+          {steps.map(([name, text], i) => (
+            <li key={name}>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="dark">
+        <div className="wrap pair">
+          <div>
+            <p className="kicker">Before you decide</p>
+            <h2>What happens after year one?</h2>
+          </div>
+          <div>
+            <p>
+              We’re exploring lighter maintenance plans, loyalty benefits and a separate source-code buyout.
+              Your business would keep its domain and data. Cancellation, handover and ownership terms need
+              legal review.
+            </p>
+            <Link className="cta" href={root + "/guide"}>
+              Read the draft service guide →
+            </Link>
+          </div>
+        </div>
+      </section>
+      <Feedback />
+    </>
   );
 }

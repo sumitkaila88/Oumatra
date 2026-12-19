@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { siteConfig } from "@/lib/site";
 
 const fields = [
   ["name", "Name"],
   ["email", "Email"],
   ["business", "Business type"],
-  ["plan", "Plan from the builder"],
+  ["plan", "Which plan did you consider?"],
   ["needs", "Technology requirements"],
   ["budget", "Preferred monthly budget"],
   [
@@ -32,7 +31,7 @@ const fields = [
   ["feedback", "Additional feedback"],
 ] as const;
 
-export function Feedback({ draft }: { draft: { business: string; plan: string } }) {
+export function Feedback() {
   const [message, setMessage] = useState("");
   function exportDraft(form: HTMLFormElement) {
     const data = new FormData(form);
@@ -62,12 +61,8 @@ export function Feedback({ draft }: { draft: { business: string; plan: string } 
           <p className="kicker">Concept feedback</p>
           <h2>Would you subscribe to your technology?</h2>
           <p>
-            All fields are optional. This form does not send or store your answers. Download a copy before
-            leaving the page. Avoid sensitive information.
-          </p>
-          <p>
-            To share your draft, attach it yourself in an email to{" "}
-            <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+            Use fictional details only. All fields are optional. This form does not send or store your
+            answers. Download a copy before leaving the page. Avoid sensitive information.
           </p>
         </div>
         <form
@@ -89,17 +84,11 @@ export function Feedback({ draft }: { draft: { business: string; plan: string } 
                   ))}
                 </select>
               ) : ["plan", "needs", "feedback"].includes(key) ? (
-                <textarea
-                  rows={3}
-                  name={key}
-                  readOnly={key === "plan"}
-                  value={key === "plan" ? draft.plan : undefined}
-                  placeholder={key === "plan" ? "Optional · use the builder to attach a plan" : undefined}
-                />
+                <textarea rows={3} name={key} />
               ) : (
                 <input
                   name={key}
-                  defaultValue={key === "business" ? draft.business : undefined}
+
                   type={key === "email" ? "email" : "text"}
                 />
               )}
