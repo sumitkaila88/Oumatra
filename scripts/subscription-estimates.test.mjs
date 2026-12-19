@@ -1,7 +1,7 @@
 // Node 22.18+ supports direct TypeScript imports.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { base, configure, estimate } from "../app/technology-subscriptions/model.ts";
+import { base, configure, estimate } from "../app/srijn/model.ts";
 test("Annual founding discount ends after year one", () => {
   const first = estimate({ ...base, founding: true });
   assert.equal(first.subscription, 9590.4);

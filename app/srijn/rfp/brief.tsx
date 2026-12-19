@@ -116,6 +116,7 @@ export default function Brief() {
   function download() {
     if (!consent) return;
     const file = {
+      service: "SRIJN",
       version: "2.0",
       status: "Draft for manual review only",
       currency: "INR",
@@ -127,15 +128,14 @@ export default function Brief() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "project-brief-v2.json";
+    a.download = "oumatra-srijn-brief.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status("Check your downloads for project-brief-v2.json. Nothing was submitted.");
+    status("Check your downloads for oumatra-srijn-brief.json. Nothing was submitted.");
   }
   return (
     <section className="wrap brief">
-      <p className="kicker">Request for proposal · Local exercise</p>
-      <h1>Prepare a project brief</h1>
+      <h1>Your SRIJN project brief</h1>
       <p>
         Use fictional details only. No uploads, account or submission. Answers live in this tab until you
         leave or reload. Downloading saves a file on your device. Never include credentials, payment details
@@ -208,15 +208,37 @@ export default function Brief() {
           <>
             {scope && (
               <div>
-                <h3>Calculator snapshot</h3>
+                <h3>Your estimate</h3>
                 <p>
                   {scope.website} · {scope.term} · {money(scope.upfrontWithEstimatedGST)} including estimated
-                  GST. This separate reference stays unchanged if your brief differs. The founder would
-                  reconcile both before quoting.
+                  GST. Changes to your brief won’t change this estimate. OUMATRA would review both before
+                  quoting.
                 </p>
                 <details>
-                  <summary>Review calculator details</summary>
-                  <pre>{JSON.stringify(scope, null, 2)}</pre>
+                  <summary>See what’s included</summary>
+                  <ul>
+                    {e.recurring.map(([label, amount]) => (
+                      <li key={label}>
+                        {label} · {money(amount)}/month
+                      </li>
+                    ))}
+                    {e.once.map(([label, amount]) => (
+                      <li key={label}>
+                        {label} · {money(amount)} once
+                      </li>
+                    ))}
+                    {e.savings > 0 && <li>First-year saving · {money(e.savings)}</li>}
+                    <li>First cycle before GST · {money(e.subscription)}</li>
+                    <li>
+                      Estimated GST ({policy.tax}%) · {money(e.tax)}
+                    </li>
+                    <li>Renewal before GST · {money(e.renewal)}</li>
+                    <li>Design rounds · {scope.initialDesignRounds}</li>
+                    <li>Domain managed by {scope.domainAdministration}</li>
+                    {c.items.length > 0 && <li>Launch Kit · {c.items.join(", ")}</li>}
+                    {e.quotes.length > 0 && <li>Separate quote · {e.quotes.join(", ")}</li>}
+                    {e.thirdParty.length > 0 && <li>Provider costs · {e.thirdParty.join(", ")}</li>}
+                  </ul>
                 </details>
               </div>
             )}
@@ -240,14 +262,14 @@ export default function Brief() {
               contact me.
             </label>
             <button className="cta" disabled={!consent} onClick={download}>
-              Download JSON
+              Download your brief
             </button>
             <p role="status">{message}</p>
           </>
         )}
       </article>
       <p>
-        <Link href={root + "#builder"}>Return to calculator</Link> ·{" "}
+        <Link href={root + "#builder"}>Return to SRIJN pricing</Link> ·{" "}
         <Link href={root + "/guide#privacy"}>Draft privacy notice</Link>
       </p>
     </section>

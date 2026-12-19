@@ -1,4 +1,4 @@
-import { conceptName } from "@/lib/site";
+import { serviceName } from "@/lib/site";
 import Link from "next/link";
 import { Companies } from "@/components/home/companies";
 import { Studio } from "@/components/studio";
@@ -18,12 +18,12 @@ export default function Home() {
       <section className="subscription-promo" aria-labelledby="subscription-promo-title">
         <div className="frame">
           <div>
-            <p>{conceptName} · Concept preview</p>
+            <p>{serviceName}</p>
             <h2 id="subscription-promo-title">Your business evolves.<br /><em>Your technology should too.</em></h2>
           </div>
           <div>
-            <span>Explore a custom design and flexible billing for your website, apps and AI tools, with ongoing improvements as your business grows.</span>
-            <Link href="/technology-subscriptions">Explore the concept <span aria-hidden="true">→</span></Link>
+            <span>With SRIJN, OUMATRA designs and maintains your website on subscription. Explore the proposed plans for websites, apps and AI tools.</span>
+            <Link href="/srijn">Explore {serviceName} <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>

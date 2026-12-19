@@ -165,11 +165,10 @@ export default function Library() {
   );
   return (
     <section className="wrap">
-      <p className="kicker">Customer documentation · Version 2.0</p>
-      <h1>Service guide</h1>
+      <h1>SRIJN service guide</h1>
       <p>
-        All documents are drafts for founder review. Contractual and privacy terms require professional legal
-        review. No commercial agreement is created.
+        These drafts explain how OUMATRA proposes to provide SRIJN. All terms and privacy policies need
+        professional legal review. This guide creates no commercial agreement.
       </p>
       <div className="library">
         <nav aria-label="Document contents">
@@ -198,8 +197,7 @@ export default function Library() {
         </nav>
         <div>
           {docs.map(([id, title, a, b, related]) => (
-            <article key={id} id={id} tabIndex={-1}>
-              <p className="kicker">Draft · v2.0 · Legal review required</p>
+            <article key={id} data-version="2.0" data-status="draft" id={id} tabIndex={-1}>
               <h2 className="minor">{title}</h2>
               <p>{a}</p>
               <p>{b}</p>
@@ -210,7 +208,7 @@ export default function Library() {
             </article>
           ))}
           <Link className="cta" href={root + "#builder"}>
-            Return to pricing
+            Explore SRIJN pricing
           </Link>
         </div>
       </div>

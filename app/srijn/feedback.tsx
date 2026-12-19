@@ -43,23 +43,22 @@ export function Feedback() {
       setMessage("Add a response before downloading your draft.");
       return;
     }
-    const file = new Blob(["OUMATRA · Technology subscriptions\n\n", answers.join("\n\n")], {
+    const file = new Blob(["OUMATRA · SRIJN\n\n", answers.join("\n\n")], {
       type: "text/plain;charset=utf-8",
     });
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "oumatra-feedback.txt";
+    link.download = "oumatra-srijn-feedback.txt";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage("Check your downloads for oumatra-feedback.txt. Nothing was sent to OUMATRA.");
+    setMessage("Check your downloads for oumatra-srijn-feedback.txt. Nothing was sent to OUMATRA.");
   }
   return (
     <section id="feedback" className="tint" tabIndex={-1}>
       <div className="wrap pair">
         <div>
-          <p className="kicker">Concept feedback</p>
-          <h2>Would you subscribe to your technology?</h2>
+          <h2>Would SRIJN work for your business?</h2>
           <p>
             Use fictional details only. All fields are optional. This form does not send or store your
             answers. Download a copy before leaving the page. Avoid sensitive information.

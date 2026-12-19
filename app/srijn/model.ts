@@ -1,4 +1,4 @@
-export const root = "/technology-subscriptions";
+export const root = "/srijn";
 export const terms = [
   { name: "Monthly", months: 1, premium: 30 },
   { name: "Quarterly", months: 3, premium: 20 },

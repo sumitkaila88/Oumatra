@@ -45,11 +45,10 @@ export function Explorer() {
   const e = estimate(c);
   return (
     <section className="wrap" id="builder">
-      <p className="kicker">Proposed pricing · Calculator</p>
       <h2>Build your subscription</h2>
       <p>
-        Choose how long to prepay. The shorter-term premium applies to the website alone. All options require
-        a feasibility check.
+        Choose how many months to pay for in advance. Shorter terms increase only the website price. We’ll
+        review your requirements before confirming the cost.
       </p>
       <div className="pair builder">
         <div>
@@ -97,7 +96,8 @@ export function Explorer() {
               onPick={(shop) => update({ shop })}
             />
             <small>
-              Commerce selects CMS automatically. Switching to a static tier removes commerce and checkout.
+              Adding a store or catalogue selects CMS. Switching back to a static site removes the store,
+              catalogue and checkout.
             </small>
             {c.shop === 2 && (
               <Pick
@@ -190,7 +190,7 @@ export function Explorer() {
           </button>
         </div>
         <aside aria-label="Subscription estimate">
-          <p className="kicker">Indicative only · {e.term.name} prepaid</p>
+          <p className="kicker">{e.term.name} estimate</p>
           <div aria-live="polite" aria-atomic="true">
             <b>{money(e.monthly)}</b> /month effective
             <p>
@@ -257,8 +257,8 @@ export function Explorer() {
           </details>
           <p>Individual quotes excluded — {e.quotes.join(", ") || "None selected"}.</p>
           <small>
-            GST is a modelling assumption on known charges. Final tax, scope and supplier costs need review.
-            No payment is taken.
+            GST is an estimate. We’ll confirm taxes, scope and supplier costs before quoting. No payment is
+            taken.
           </small>
           <Link className="cta" href={root + "/rfp"}>
             Prepare a project brief →

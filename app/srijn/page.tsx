@@ -1,19 +1,23 @@
 import Link from "next/link";
-import { conceptName } from "@/lib/site";
+import { serviceMetadata } from "./metadata";
 import { Illustration } from "./illustration";
 import { Explorer, Journey, Industries } from "./explorer";
 import { Feedback } from "./feedback";
 import { catalogue } from "./catalogue";
 import { base, common, estimate, kitItems, kits, money, plans, policy, root } from "./model";
 
-export const metadata = { title: conceptName + " · Founder preview", alternates: { canonical: root } };
+export const metadata = serviceMetadata(
+  "",
+  "",
+  "Explore SRIJN, OUMATRA’s proposed subscription service for custom websites, apps and ongoing support. Compare plans and estimate costs.",
+);
 const standard = estimate(base),
   offer = estimate({ ...base, founding: true });
 const steps = [
   ["Explore", "Compare website plans and specialist services."],
-  ["Share requirements", "Prepare a request for proposal (RFP). This preview exports a local file only."],
+  ["Share requirements", "Prepare a project brief. In this preview, you can save it to your device."],
   ["Founder review", "The founder reads the brief and asks about missing details."],
-  ["Assess feasibility", "Confirm dependencies, capacity, scope and timing."],
+  ["Assess feasibility", "Agree on what to build, what it needs and how long it will take."],
   ["Personal proposal", "The founder estimates work manually and presents costs and exclusions."],
   ["Design concepts", "Explore a direction built around your customers and brand."],
   ["Approval", "Approve the design, delivery criteria and terms."],
@@ -26,40 +30,39 @@ export default function Page() {
     <>
       <section className="wrap intro">
         <div>
-          <p className="kicker">Founder preview · Proposed offering</p>
           <h1>
+            <span className="kicker">SRIJN</span>
             Your business evolves. <em>Your technology should too.</em>
           </h1>
           <p>
-            A website designed for your business, with engineering and care on subscription. Start with one
-            page and add a store, an app or automation as your needs change.
+            With SRIJN, OUMATRA designs, builds and maintains your website on subscription. Start with a
+            single page and add a store, an app or automation as you grow.
           </p>
           <p className="price">
             From <strong>{money(standard.monthly)}/month</strong> effective · {money(standard.subscription)}{" "}
             prepaid annually before GST.
           </p>
           <div className="actions">
-            <a href="#builder" className="cta">
-              Build your estimate ↓
+            <a href="#plans" className="cta">
+              Explore pricing ↓
             </a>
             <a className="cta outline" href="#design">
               Explore designs
             </a>
           </div>
-          <small>For feedback only. All prices and terms await approval. No sales or sign-ups.</small>
+          <small>Preview only. Prices and terms are proposed. Subscriptions aren’t open yet.</small>
         </div>
         <Illustration />
       </section>
       <section id="design" className="dark">
         <div className="wrap">
-          <p className="kicker">Original design at every tier</p>
           <h2>
-            One engineering foundation. <em>Different identities.</em>
+            A design shaped by <em>your business.</em>
           </h2>
           <p>
-            We begin with your audience, content and visual direction. Behind the scenes, we reuse headless
-            components for tasks like publishing and booking. Every layout is designed for its business,
-            including the entry plan. We don’t start with a finished website template.
+            SRIJN takes its name from the Sanskrit word <span lang="sa">सृजन</span>, meaning creation. We
+            design each site around your audience and content, even on the first plan. We reuse the tools that
+            handle publishing and bookings while creating an original layout for every business.
           </p>
           <div className="showcase">
             <div className="atelier">
@@ -132,10 +135,10 @@ export default function Page() {
       </section>
       <section className="wrap" id="plans">
         <p className="kicker">Proposed annual prepayment · GST extra</p>
-        <h2>Choose a website foundation</h2>
+        <h2>Compare website plans</h2>
         <p>
-          Static sites suit content that changes occasionally. A CMS gives your team publishing access.{" "}
-          {common} are included across all three tiers.
+          If your content rarely changes, we can handle edits for you. Choose a content management system
+          (CMS) to publish updates yourself. {common} are included across all three tiers.
         </p>
         <div className="cards">
           {plans.map((p, i) => (
@@ -163,6 +166,14 @@ export default function Page() {
           Email support on business days with a proposed two-business-day first response. Unused edit time
           expires monthly. Extra work needs approval.
         </p>
+        <div className="actions plan-links">
+          <a className="cta" href="#builder">
+            Build your estimate ↓
+          </a>
+          <Link className="cta outline" href={root + "/guide#billing"}>
+            How billing works →
+          </Link>
+        </div>
         <div className="offer">
           <div>
             <p className="kicker">Proposed founding offer · Year one</p>
@@ -182,11 +193,10 @@ export default function Page() {
       <section className="tint" id="catalogue">
         <div className="wrap pair">
           <div>
-            <p className="kicker">Service catalogue</p>
-            <h2>Where a website can take you</h2>
+            <h2>What you can add</h2>
             <p>
-              Open a capability to see what it depends on, where it runs and what a provider might charge.
-              Specialist applications need a separate founder review.
+              Choose a service to see what’s included, what we’ll need from you and which costs a provider may
+              charge separately.
             </p>
           </div>
           <div>
@@ -199,8 +209,8 @@ export default function Page() {
                   </strong>
                 </p>
                 <p>
-                  Requires {needs}.<br />
-                  Infrastructure — {infra}.<br />
+                  <strong>What’s needed</strong> — {needs}.<br />
+                  How it runs — {infra}.<br />
                   Supplier costs — {fees}.
                 </p>
               </details>
@@ -239,7 +249,6 @@ export default function Page() {
       <Journey />
       <Industries />
       <section className="wrap">
-        <p className="kicker">Proposed customer journey</p>
         <h2>From brief to ongoing care</h2>
         <ol className="steps">
           {steps.map(([name, text], i) => (
@@ -250,11 +259,13 @@ export default function Page() {
             </li>
           ))}
         </ol>
+        <Link href={root + "/rfp"} className="cta">
+          Prepare your project brief →
+        </Link>
       </section>
       <section className="dark">
         <div className="wrap pair">
           <div>
-            <p className="kicker">Before you decide</p>
             <h2>What happens after year one?</h2>
           </div>
           <div>
@@ -264,7 +275,7 @@ export default function Page() {
               legal review.
             </p>
             <Link className="cta" href={root + "/guide"}>
-              Read the draft service guide →
+              Read the SRIJN service guide →
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 .ts {
-  --deep: #103c44;
+  --deep: var(--teal);
   --muted: #425e63;
-  --paper: #faf9f6;
+  --paper: var(--ivory);
   --rule: #c9d5d1;
   --display: var(--font-source-serif), Georgia, serif;
   color: var(--deep);
@@ -54,7 +54,7 @@
   max-width: 72ch;
   margin-block: 1rem;
 }
-.ts p.kicker {
+.ts .kicker {
   font-size: 0.73rem;
   line-height: 1.65;
   text-transform: uppercase;
@@ -461,23 +461,6 @@
     scroll-margin-top: 5rem;
   }
 }
-.ts .subnav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.6rem;
-  width: min(1200px, 90%);
-  margin: auto;
-  padding: 1rem 0;
-  border-block: 1px solid var(--rule);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-.ts .subnav a:first-child {
-  margin-right: auto;
-  color: var(--plum);
-}
-.ts .subnav a:hover,
 .ts .brief a:not(.cta),
 .ts .library article a,
 .ts .reset {
@@ -670,9 +653,6 @@
   }
 }
 @media (max-width: 820px) {
-  .ts .subnav a:first-child {
-    width: 100%;
-  }
   .ts .showcase,
   .ts .offer,
   .ts .library {
@@ -686,9 +666,6 @@
     position: static;
     max-height: 48svh;
   }
-  .ts .subnav {
-    gap: 0.6rem 1rem;
-  }
   .ts .intro h1 {
     font-size: clamp(2.35rem, 9vw, 4rem);
   }
@@ -696,9 +673,6 @@
 @media (max-width: 520px) {
   .ts .steps {
     grid-template-columns: 1fr;
-  }
-  .ts .subnav {
-    font-size: 0.8rem;
   }
   .ts .builder dl div {
     flex-wrap: wrap;
@@ -727,4 +701,30 @@
 }
 .ts .builder aside dl div:has([data-total]) {
   font-weight: 800;
+}
+
+.ts .plan-links,
+.ts .steps + .cta {
+  margin-block: 1.8rem;
+}
+.ts .intro .kicker {
+  display: block;
+  font-family: var(--font-manrope), sans-serif;
+  color: var(--teal);
+  letter-spacing: 0.23em;
+  font-size: 0.88rem;
+}
+.ts .brief h1,
+.ts .library h2 {
+  text-wrap: balance;
+}
+.ts .library article {
+  gap: 0.85rem;
+}
+.ts .library article h2 {
+  margin-bottom: 0.35rem;
+}
+.ts .builder aside,
+.ts .library nav {
+  scrollbar-width: thin;
 }
