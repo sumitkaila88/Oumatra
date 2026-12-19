@@ -33,7 +33,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/companies", destination: "/products", permanent: true },
-      { source: "/technology-subscriptions/:path*", destination: "/srijn/:path*", permanent: true },
+      ...["", "/rfp", "/guide"].map((suffix) => ({
+        source: "/technology-subscriptions" + suffix,
+        destination: "/srijn" + suffix,
+        permanent: true,
+      })),
     ];
   },
   async headers() {
