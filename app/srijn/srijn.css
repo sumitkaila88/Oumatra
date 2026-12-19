@@ -1,0 +1,344 @@
+.srijn {
+  color: var(--teal);
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.7;
+}
+.srijn :is(h1, h2, h3, dt) {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.srijn h2 {
+  font-size: clamp(2.25rem, 4vw, 3.65rem);
+}
+.srijn :is(h3, dt) {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  letter-spacing: -0.025em;
+}
+.srijn :is(p:not(.eyebrow), dd, li) {
+  text-wrap: pretty;
+}
+.srijn :is(h2, h3, dt) + :is(p, dd) {
+  margin-top: 0.8rem;
+}
+.srijn :is(p:not(.eyebrow), dd) {
+  max-width: 68ch;
+}
+.srijn em {
+  color: var(--plum);
+}
+.srijn-block {
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+.srijn-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+}
+.srijn-intro {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: clamp(9rem, 13vw, 12rem) 0 clamp(4rem, 7vw, 7rem);
+  overflow: hidden;
+}
+.srijn-intro .eyebrow {
+  color: var(--teal);
+  font-size: 0.8rem;
+}
+.srijn-intro img {
+  z-index: -1;
+}
+.srijn-intro h1 {
+  font-size: clamp(2.85rem, 6vw, 5.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 1.15rem auto 1.65rem;
+}
+.srijn-intro em,
+.srijn-close em {
+  display: block;
+}
+.srijn-intro p:not(.eyebrow) {
+  max-width: 55ch;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+}
+.srijn-intro .srijn-rate {
+  margin-top: 1.2rem;
+}
+.srijn-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.srijn-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+.srijn :is(a, summary):focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 4px;
+}
+.srijn-benefits {
+  padding-block: clamp(3rem, 5vw, 5rem);
+  background: var(--teal);
+  color: var(--ivory);
+}
+.srijn-benefits em,
+.srijn-process span {
+  color: #ffc5a6;
+}
+.srijn-benefits p,
+.srijn-benefits dd,
+.srijn-process p {
+  color: #d5e2e1;
+}
+.srijn-benefits h2 + p {
+  margin-top: 1.65rem;
+}
+.srijn-benefits dl > div + div {
+  margin-top: 1.3rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid #ffffff35;
+}
+.srijn-benefits dt + dd {
+  margin-top: 0.45rem;
+}
+.srijn-catalogue {
+  display: grid;
+  grid-template-columns: 0.76fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+.srijn-catalogue dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.srijn-catalogue dl > div:first-child {
+  padding-top: 0;
+}
+.srijn-catalogue dt + dd {
+  margin-top: 0;
+}
+.srijn-catalogue dd,
+.srijn-kit p,
+.srijn-process p,
+.srijn-faq p,
+.srijn-note {
+  font-size: 0.95rem;
+}
+.srijn-pricing {
+  background: #e7e9e4;
+}
+.srijn-quote {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin: 2.25rem 0;
+}
+.srijn-quote .contact-wire__panel {
+  padding: clamp(1.7rem, 3vw, 3.4rem);
+  box-shadow: 0 15px 36px -21px #082f3988;
+}
+.srijn-quote hr {
+  border-color: #ffffff50;
+  margin-block: 1.45rem;
+}
+.srijn-quote .srijn-amount {
+  margin-top: 0.45rem;
+}
+.srijn-amount strong,
+.srijn-kit strong {
+  font:
+    400 clamp(2.25rem, 3.6vw, 3.15rem)/1.2 var(--font-source-serif),
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.srijn-quote .srijn-note {
+  font-size: 0.87rem;
+  margin-top: 1rem;
+  color: #d5e2e1;
+}
+.srijn-quote h3 {
+  color: #ffc5a6;
+}
+.srijn-includes h3 {
+  color: var(--teal);
+  font-size: 1.8rem;
+}
+.srijn-includes ul {
+  padding-left: 1.3rem;
+  list-style: disc;
+  margin: 1rem 0 1.6rem;
+}
+.srijn-includes li {
+  padding-left: 0.5rem;
+  margin-top: 0.5rem;
+}
+.srijn-includes li::marker {
+  color: var(--plum);
+}
+.srijn-columns {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 2.2rem;
+}
+.srijn-kit .srijn-columns > div {
+  border-top: 1px solid var(--line);
+  padding-block: 1.4rem;
+}
+.srijn-kit strong {
+  display: block;
+  color: var(--plum);
+  margin-block: 0.6rem;
+  font-size: 2.35rem;
+}
+.srijn-kit .srijn-note {
+  max-width: 90ch;
+  font-size: 0.88rem;
+}
+.srijn-process {
+  background: var(--teal);
+  color: var(--ivory);
+}
+.srijn-process ol {
+  grid-template-columns: repeat(4, 1fr);
+}
+.srijn-process span {
+  display: block;
+  margin-bottom: 1rem;
+  letter-spacing: 0.14em;
+  font-size: 0.86rem;
+}
+.srijn-faq details {
+  border-bottom: 1px solid var(--line);
+}
+.srijn-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+.srijn-faq summary::-webkit-details-marker {
+  display: none;
+}
+.srijn-faq summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  color: var(--plum);
+  line-height: 1;
+}
+.srijn-faq details[open] summary::after {
+  content: "−";
+}
+.srijn-faq details p {
+  padding-bottom: 1.2rem;
+}
+.srijn-faq a {
+  color: var(--plum);
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  display: inline-block;
+  padding-block: 0.7rem;
+}
+.srijn-close h2 {
+  margin: 0 auto;
+}
+@media (max-width: 950px) {
+  .srijn-catalogue {
+    grid-template-columns: 1fr;
+  }
+  .srijn-process ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .srijn-quote {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .srijn .frame {
+    width: min(89%, 36rem);
+  }
+  .srijn-split,
+  .srijn-quote,
+  .srijn-kit .srijn-columns {
+    grid-template-columns: 1fr;
+  }
+  .srijn-intro h1 {
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+  }
+  .srijn-intro .eyebrow {
+    color: var(--teal);
+    font-size: 0.8rem;
+  }
+  .srijn-intro img {
+    opacity: 0.13;
+  }
+  .srijn-kit .srijn-columns {
+    gap: 0;
+  }
+  .srijn-catalogue dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .srijn-kit strong {
+    font-size: 1.85rem;
+  }
+  .srijn-kit h3,
+  .srijn-kit strong {
+    display: inline-block;
+    margin: 0 0.8rem 0.45rem 0;
+  }
+  .srijn-faq {
+    gap: 0.6rem;
+  }
+}
+@media (max-width: 520px) {
+  .srijn-intro {
+    padding: 7.5rem 0 3.4rem;
+  }
+  .srijn-intro h1 {
+    font-size: clamp(2.2rem, 10vw, 3.1rem);
+  }
+  .srijn-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .srijn-process ol {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .srijn-process li {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .srijn-process span {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+  }
+}

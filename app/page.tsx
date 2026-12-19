@@ -22,7 +22,7 @@ export default function Home() {
             <h2 id="subscription-promo-title">Your business evolves.<br /><em>Your technology should too.</em></h2>
           </div>
           <div>
-            <span>With SRIJN, OUMATRA designs and maintains your website on subscription. Explore the proposed plans for websites, apps and AI tools.</span>
+            <span>OUMATRA designs, builds and maintains websites, apps and business software through SRIJN. Explore what a subscription could cover.</span>
             <Link href="/srijn">Explore {serviceName} <span aria-hidden="true">→</span></Link>
           </div>
         </div>
