@@ -3,7 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionDivider } from "@/components/brand/section-divider";
 import { serviceName, siteConfig } from "@/lib/site";
-import { entry, founding, kits, rupees } from "./prices";
+import {
+  base,
+  estimate,
+  genericEnquiry,
+  kitEnquiry,
+  kitItems,
+  kits,
+  money as rupees,
+  planEnquiry,
+  plans,
+  policy,
+} from "./prices";
+import { Explorer } from "./explorer";
+import "./pricing.css";
+
 import "./srijn.css";
 
 const description =
@@ -108,9 +122,9 @@ const questions = [
 
 function DiscussProject() {
   return (
-    <Link className="about-wire__primary" href="/contact">
+    <a className="about-wire__primary" href={genericEnquiry} target="_blank" rel="noopener noreferrer">
       Discuss Your Project <span aria-hidden="true">→</span>
-    </Link>
+    </a>
   );
 }
 
@@ -138,7 +152,7 @@ export default function Srijn() {
             managed subscription.
           </p>
           <p className="srijn-rate">
-            Websites starting at <strong>{rupees(entry.monthly)}/month</strong>, billed annually.
+            Websites starting at <strong>{rupees(plans[0].price)}/month</strong>, billed annually.
           </p>
           <div className="srijn-actions">
             <DiscussProject />
@@ -226,77 +240,97 @@ export default function Srijn() {
         </ul>
       </section>
 
-      <section id="pricing" className="srijn-block srijn-pricing" tabIndex={-1}>
+      <section id="pricing" className="srijn-block srijn-sales" tabIndex={-1}>
         <div className="frame">
           <h2>Website pricing</h2>
           <p>
-            These indicative prices cover a single-page website. You prepay for 12 months. We’ll confirm any
-            additional GST in your proposal.
+            Every plan includes a unique, responsive design, managed hosting, SSL, domain connection, security
+            updates and bug fixes.
           </p>
-          <div className="srijn-quote">
-            <div className="contact-wire__panel">
-              <h3>Regular subscription</h3>
-              <p className="srijn-amount">
-                <strong>{rupees(entry.monthly)}</strong> / month
-              </p>
-              <p>{rupees(entry.annual)} paid upfront for the year</p>
-              <hr />
-              <h3>Proposed founding offer</h3>
-              <p className="srijn-amount">
-                <strong>{rupees(founding.monthly)}</strong> / month
-              </p>
-              <p>{rupees(founding.annual)} paid upfront for the first year</p>
-              <p className="srijn-note">
-                Subject to founder approval, the first {founding.customers} paying customers would receive{" "}
-                {founding.discount}% off the website subscription for year one only. The regular rate applies
-                from year two. We’ll confirm the renewal price before you commit.
-              </p>
-            </div>
-            <div className="srijn-includes">
-              <h3>What’s included</h3>
-              <ul>
-                <li>Original design for phones, tablets and desktops</li>
-                <li>Managed hosting, SSL and connection to your existing domain</li>
-                <li>Basic technical SEO, email contact and WhatsApp links</li>
-                <li>Security updates and bug fixes</li>
-              </ul>
-              <h3>Plan limits</h3>
-              <p>
-                One page with up to six sections and one initial revision round. Includes 1 GB of storage,
-                5,000 visits per month and 15 minutes of minor edits each month. Unused minutes expire
-                monthly.
-              </p>
-            </div>
+          <div className="cards">
+            {plans.map((plan, tier) => {
+              const annual = estimate({ ...base, tier });
+              return (
+                <article key={plan.name} className={tier === 1 ? "featured" : ""}>
+                  <h3>{plan.name}</h3>
+                  <div>
+                    <p className="offer-label">Launch Offer — {policy.discount}% OFF</p>
+                    <p>
+                      <s>{rupees(plan.price)}/month</s>
+                    </p>
+                    <b>{rupees(annual.monthly)}</b> /month
+                    <p>
+                      <strong>{rupees(annual.subscription)}</strong> prepaid for year one
+                    </p>
+                  </div>
+                  <ul>
+                    {plan.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  <details>
+                    <summary>Plan limits</summary>
+                    <p>
+                      {tier === 0 ? "One page with up to six sections" : "Up to " + plan.pages + " pages"},{" "}
+                      {plan.rounds} design {plan.rounds === 1 ? "round" : "rounds"},{" "}
+                      {plan.visits.toLocaleString("en-IN")} visits per month and {plan.gb} GB of storage.
+                      Includes {plan.minutes} minutes of minor edits per month. Unused minutes expire monthly.
+                    </p>
+                  </details>
+                  <small>
+                    Annual prepayment only. Renews at the applicable regular rate, currently{" "}
+                    {rupees(annual.renewal)} a year before GST.
+                  </small>
+                  <a className="cta" href={planEnquiry(plan)} target="_blank" rel="noopener noreferrer">
+                    Discuss {plan.name} ↗
+                  </a>
+                </article>
+              );
+            })}
           </div>
           <p>
-            Ask us about flexible billing. We quote other websites, online stores, apps, software, AI and
-            integrations individually after discussing your project.
+            Subject to founder approval, the first {policy.cohort} paying customers would receive the discount
+            on their annual website subscription for the first year only. GST is extra. Launch Kits, add-ons
+            and third-party expenses are excluded.
+          </p>
+          <p>Custom stores, mobile apps, AI and business software are scoped and quoted separately.</p>
+          <a className="about-wire__secondary estimate-link" href="#builder">
+            Estimate your subscription ↓
+          </a>
+        </div>
+      </section>
+
+      <section className="srijn-block srijn-sales srijn-kit">
+        <div className="frame">
+          <h2>Business Launch Kit</h2>
+          <p>Optional one-time services, priced separately from your website subscription.</p>
+          <div className="cards">
+            {kits.slice(1).map((kit, i) => (
+              <article key={kit.name}>
+                <h3>{kit.name}</h3>
+                <div>
+                  <b>{rupees(kit.fee)}</b> once
+                </div>
+                <ul>
+                  {i > 0 && <li>Everything in {kits[i].name}</li>}
+                  {kitItems.slice(kits[i].count, kit.count).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <a className="cta" href={kitEnquiry(kit)} target="_blank" rel="noopener noreferrer">
+                  Discuss {kit.name} ↗
+                </a>
+              </article>
+            ))}
+          </div>
+          <p>
+            Prices exclude applicable GST. Domain registration and renewals, mailbox fees and licensing costs
+            are separate. We quote complex branding work individually.
           </p>
         </div>
       </section>
 
-      <section className="frame srijn-block srijn-kit">
-        <h2>Business Launch Kit</h2>
-        <p>
-          Optional one-time design and setup work, separate from your subscription and the founding discount.
-        </p>
-        <div className="srijn-columns">
-          {kits.map(([name, fee, scope]) => (
-            <div key={name}>
-              <h3>{name}</h3>
-              <strong>
-                {rupees(fee)}
-                {name === "Premium" ? "+" : ""}
-              </strong>
-              <p>{scope}</p>
-            </div>
-          ))}
-        </div>
-        <p className="srijn-note">
-          Indicative fees before applicable GST. Your proposal confirms the deliverables. Domain registration,
-          renewals, email subscriptions and licensed assets are billed separately.
-        </p>
-      </section>
+      <Explorer />
 
       <section className="srijn-process srijn-block">
         <div className="frame">

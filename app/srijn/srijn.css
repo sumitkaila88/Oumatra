@@ -138,84 +138,16 @@
   margin-top: 0;
 }
 .srijn-catalogue dd,
-.srijn-kit p,
 .srijn-process p,
 .srijn-faq p,
 .srijn-note {
   font-size: 0.95rem;
-}
-.srijn-pricing {
-  background: #e7e9e4;
-}
-.srijn-quote {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-  margin: 2.25rem 0;
-}
-.srijn-quote .contact-wire__panel {
-  padding: clamp(1.7rem, 3vw, 3.4rem);
-  box-shadow: 0 15px 36px -21px #082f3988;
-}
-.srijn-quote hr {
-  border-color: #ffffff50;
-  margin-block: 1.45rem;
-}
-.srijn-quote .srijn-amount {
-  margin-top: 0.45rem;
-}
-.srijn-amount strong,
-.srijn-kit strong {
-  font:
-    400 clamp(2.25rem, 3.6vw, 3.15rem)/1.2 var(--font-source-serif),
-    Georgia,
-    serif;
-  letter-spacing: -0.055em;
-}
-.srijn-quote .srijn-note {
-  font-size: 0.87rem;
-  margin-top: 1rem;
-  color: #d5e2e1;
-}
-.srijn-quote h3 {
-  color: #ffc5a6;
-}
-.srijn-includes h3 {
-  color: var(--teal);
-  font-size: 1.8rem;
-}
-.srijn-includes ul {
-  padding-left: 1.3rem;
-  list-style: disc;
-  margin: 1rem 0 1.6rem;
-}
-.srijn-includes li {
-  padding-left: 0.5rem;
-  margin-top: 0.5rem;
-}
-.srijn-includes li::marker {
-  color: var(--plum);
 }
 .srijn-columns {
   display: grid;
   gap: 2rem;
   grid-template-columns: repeat(3, 1fr);
   margin-top: 2.2rem;
-}
-.srijn-kit .srijn-columns > div {
-  border-top: 1px solid var(--line);
-  padding-block: 1.4rem;
-}
-.srijn-kit strong {
-  display: block;
-  color: var(--plum);
-  margin-block: 0.6rem;
-  font-size: 2.35rem;
-}
-.srijn-kit .srijn-note {
-  max-width: 90ch;
-  font-size: 0.88rem;
 }
 .srijn-process {
   background: var(--teal);
@@ -275,17 +207,12 @@
   .srijn-process ol {
     grid-template-columns: repeat(2, 1fr);
   }
-  .srijn-quote {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (max-width: 760px) {
   .srijn .frame {
     width: min(89%, 36rem);
   }
-  .srijn-split,
-  .srijn-quote,
-  .srijn-kit .srijn-columns {
+  .srijn-split {
     grid-template-columns: 1fr;
   }
   .srijn-intro h1 {
@@ -298,20 +225,9 @@
   .srijn-intro img {
     opacity: 0.13;
   }
-  .srijn-kit .srijn-columns {
-    gap: 0;
-  }
   .srijn-catalogue dl > div {
     grid-template-columns: 1fr;
     gap: 0.45rem;
-  }
-  .srijn-kit strong {
-    font-size: 1.85rem;
-  }
-  .srijn-kit h3,
-  .srijn-kit strong {
-    display: inline-block;
-    margin: 0 0.8rem 0.45rem 0;
   }
   .srijn-faq {
     gap: 0.6rem;
