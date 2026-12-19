@@ -41,6 +41,30 @@ const services = [
     "Connect your existing tools so your team spends less time entering the same information twice.",
   ],
 ];
+const work = [
+  {
+    name: "KLANS",
+    description: "Our local community app",
+    href: siteConfig.products.klans,
+    mark: "/companies/klans-logo.png",
+    screenshot: "/work/klans-desktop.jpg",
+  },
+  {
+    name: "MEMRY",
+    description: "Our AI product for the home",
+    href: siteConfig.products.memry,
+    mark: "/companies/memry-mark.png",
+    screenshot: "/work/memry-desktop.jpg",
+  },
+  {
+    name: "Spinecia Rehab",
+    description: "Client website for a physiotherapy clinic",
+    href: "https://spineciarehab.com/",
+    mark: "/work/spinecia-mark.png",
+    screenshot: "/work/spinecia-desktop.jpg",
+  },
+];
+
 const steps = [
   ["Discuss your needs", "Tell us about your customers, goals and budget."],
   ["Review your proposal", "See what we recommend, how long it will take and what it will cost."],
@@ -171,6 +195,35 @@ export default function Srijn() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section id="work" className="frame srijn-work" aria-labelledby="work-title">
+        <h2 id="work-title">Built by OUMATRA</h2>
+        <ul>
+          {work.map(({ name, description, href, mark, screenshot }) => (
+            <li key={name}>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                <Image
+                  className="srijn-work-screen"
+                  src={screenshot}
+                  alt={name + " homepage"}
+                  width={1440}
+                  height={900}
+                  sizes="(max-width: 700px) 89vw, (max-width: 1200px) 30vw, 360px"
+                />
+                <span className="srijn-work-caption">
+                  <Image src={mark} width={38} height={38} alt="" />
+                  <span>
+                    <strong>{name}</strong>
+                    <span>{description}</span>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only">Opens in a new tab</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="pricing" className="srijn-block srijn-pricing" tabIndex={-1}>
