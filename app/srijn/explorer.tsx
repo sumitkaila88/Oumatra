@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { plans, kits, initial, estimate, money, domains, capabilities, type Selection } from "./prices";
 import "./pricing.css";
 
@@ -25,8 +25,25 @@ function Features({ items }: { items: readonly string[] }) {
 
 function Summary({ selection }: { selection: Selection }) {
   const e = estimate(selection);
+  const panel = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = panel.current!;
+    // Let long quotes scroll with the page so the enquiry link stays reachable.
+    function checkFit() {
+      const top = parseFloat(getComputedStyle(element).top);
+      element.classList.toggle("estimate-tall", element.offsetHeight + top > window.innerHeight);
+    }
+    const observer = new ResizeObserver(checkFit);
+    observer.observe(element);
+    window.addEventListener("resize", checkFit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", checkFit);
+    };
+  }, []);
   return (
-    <aside className="estimate-total">
+    <aside ref={panel} className="estimate-total">
       <h3>Your first-year estimate</h3>
       <div className="estimate-rows">
         <div className="estimate-row">

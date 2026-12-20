@@ -143,6 +143,9 @@
   position: sticky;
   top: calc(var(--header) + 24px);
 }
+.srijn .estimate-total.estimate-tall {
+  position: static;
+}
 .srijn .estimate-total h3 {
   font-size: 28px;
 }

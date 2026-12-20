@@ -61,6 +61,12 @@ export function Header() {
         }
       }
     };
+    // The mobile overlay disappears at this breakpoint, so release its focus and scroll locks.
+    const desktop = window.matchMedia("(min-width: 851px)");
+    const onBreakpoint = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onBreakpoint);
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
@@ -68,6 +74,7 @@ export function Header() {
       cancelAnimationFrame(focusFrame);
       main?.removeAttribute("inert");
       footer?.removeAttribute("inert");
+      desktop.removeEventListener("change", onBreakpoint);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
