@@ -1,289 +1,248 @@
 "use client";
 import { useState } from "react";
-import {
-  base,
-  configure,
-  estimate,
-  estimateEnquiry,
-  kitItems,
-  kits,
-  money,
-  plans,
-  policy,
-  terms,
-  type Config,
-} from "./prices";
+import { plans, kits, initial, estimate, money, domains, capabilities, type Selection } from "./prices";
+import "./pricing.css";
 
-const additionalServices = [
-  "Progressive web app",
-  "Android and iOS apps",
-  "Customer management and dashboards",
-  "Business operations, HR and internal tools",
-  "Appointments and reservations",
-  "WhatsApp, SMS and email integration",
-  "AI assistants that use your documents",
-  "Workflow automation",
-  "Dedicated engineering",
+const industries = [
+  "Local business or professional services",
+  "Retail or e-commerce",
+  "Healthcare or wellness",
+  "Hospitality or food",
+  "Education or community",
+  "Startup or technology business",
+  "Other",
 ];
 
-function toggle(values: string[], value: string) {
-  return values.includes(value) ? values.filter((v) => v !== value) : [...values, value];
-}
-function Pick({
-  label,
-  values,
-  value,
-  onPick,
-}: {
-  label: string;
-  values: string[];
-  value: number;
-  onPick: (n: number) => void;
-}) {
+function Features({ items }: { items: readonly string[] }) {
   return (
-    <label>
-      {label}
-      <select value={value} onChange={(e) => onPick(Number(e.target.value))}>
-        {values.map((v, i) => (
-          <option key={v} value={i}>
-            {v}
-          </option>
-        ))}
-      </select>
-    </label>
+    <ul>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }
-function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
+
+function Summary({ selection }: { selection: Selection }) {
+  const e = estimate(selection);
   return (
-    <label className="choice">
-      <input type="checkbox" checked={checked} onChange={onChange} />
-      <span>{label}</span>
-    </label>
-  );
-}
-export function Explorer() {
-  const [c, set] = useState(base);
-  const update = (patch: Partial<Config>) => set((previous) => configure(previous, patch));
-  const e = estimate(c);
-  return (
-    <section className="srijn-block srijn-sales" id="builder">
-      <div className="frame">
-        <h2>Estimate your subscription</h2>
-        <p>
-          Choose how many months to pay for in advance. Shorter terms increase only the website price. We’ll
-          review your requirements before confirming the cost.
-        </p>
-        <div className="pair builder">
-          <div>
-            <div className="running-total">
-              Due with estimated GST <strong>{money(e.total)}</strong>
-            </div>
-            <fieldset>
-              <legend>01 / Website and billing</legend>
-              <Pick
-                label="Website scope"
-                value={c.tier}
-                values={plans.map((p) => p.name)}
-                onPick={(tier) => update({ tier })}
-              />
-              <Pick
-                label="Prepaid billing cycle"
-                value={c.term}
-                values={terms.map((t) => t.name + (t.premium ? " · +" + t.premium + "%" : " · base rate"))}
-                onPick={(term) => update({ term })}
-              />
-              <small>
-                {e.savings
-                  ? `The proposed ${policy.discount}% launch discount applies automatically to the annual website price for year one. Eligibility is subject to confirmation.`
-                  : "The first-year launch offer is only available with annual prepayment."}
-              </small>
-            </fieldset>
-            <fieldset>
-              <legend>02 / Selling online</legend>
-              <Pick
-                label="Commerce"
-                value={c.shop}
-                values={[
-                  "None",
-                  "Catalogue · +" + money(policy.catalogue) + "/month",
-                  "Standard store with catalogue · +" + money(policy.store) + "/month",
-                ]}
-                onPick={(shop) => update({ shop })}
-              />
-              <small>
-                Adding a standard store or catalogue selects Advanced. Custom stores require a separate quote.
-                Choosing Basic or Business removes the store, catalogue and checkout.
-              </small>
-              {c.shop === 2 && (
-                <Pick
-                  label="Payment integration"
-                  value={c.payment}
-                  values={[
-                    "Manual payment",
-                    "Hosted gateway · " + money(policy.gateway) + " once",
-                    "Custom checkout · quote",
-                  ]}
-                  onPick={(payment) => update({ payment })}
-                />
-              )}
-            </fieldset>
-            <fieldset>
-              <legend>03 / Design and care</legend>
-              <Pick
-                label="Design direction"
-                value={Number(c.bespoke)}
-                values={[
-                  "Original, business-specific design",
-                  "Advanced art direction and animation · quote",
-                ]}
-                onPick={(n) => update({ bespoke: !!n })}
-              />
-              <Pick
-                label="Initial revision rounds"
-                value={c.revision}
-                values={[0, 1, 2, 3].map(
-                  (n) =>
-                    n +
-                    e.plan.rounds +
-                    (n ? " total · +" + money(n * policy.extraRevision) + " once" : " included"),
-                )}
-                onPick={(revision) => update({ revision })}
-              />
-              <Pick
-                label="Domain administration"
-                value={Number(c.domain)}
-                values={["I manage my domain", "OUMATRA manages it · +" + money(policy.domain) + "/month"]}
-                onPick={(n) => update({ domain: !!n })}
-              />
-              <small>You retain domain ownership in either case.</small>
-              <Check
-                label={`Extra 10 GB and 20,000 visits/month · +${money(policy.capacity)}/month`}
-                checked={c.capacity}
-                onChange={() => update({ capacity: !c.capacity })}
-              />
-              <Check
-                label={`Extra 60 minutes of development and support · +${money(policy.support)}/month`}
-                checked={c.support}
-                onChange={() => update({ support: !c.support })}
-              />
-            </fieldset>
-            <fieldset>
-              <legend>04 / Business Launch Kit</legend>
-              <Pick
-                label="One-time package"
-                value={c.kit}
-                values={kits.map((k) => k.name + (k.fee ? " · " + money(k.fee) : ""))}
-                onPick={(kit) => update({ kit })}
-              />
-              {c.kit > 0 && (
-                <>
-                  <small>
-                    Choose deliverables within the package. The fee stays fixed until you remove the last
-                    item. Choose “No kit” to remove the charge.
-                  </small>
-                  {kitItems.slice(0, e.kit.count).map((item) => (
-                    <Check
-                      key={item}
-                      label={item}
-                      checked={c.items.includes(item)}
-                      onChange={() => update({ items: toggle(c.items, item) })}
-                    />
-                  ))}
-                </>
-              )}
-            </fieldset>
-            <details>
-              <summary>05 / Additional services requiring a quote</summary>
-              {additionalServices.map((name) => (
-                <Check
-                  key={name}
-                  label={name}
-                  checked={c.extras.includes(name)}
-                  onChange={() => update({ extras: toggle(c.extras, name) })}
-                />
-              ))}
-            </details>
-            <button type="button" className="reset" onClick={() => update(base)}>
-              Reset selections
-            </button>
-          </div>
-          <aside aria-label="Subscription estimate">
-            <p className="kicker">{e.term.name} estimate</p>
-            <div aria-live="polite" aria-atomic="true">
-              <b>{money(e.monthly)}</b> /month effective
-              <p>
-                {e.plan.name} · {e.term.months} {e.term.months === 1 ? "month" : "months"} prepaid, excluding
-                GST
-              </p>
-              <dl>
-                {e.recurring.map(([label, n]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{money(n)}/mo</dd>
-                  </div>
-                ))}
-                {e.savings > 0 && (
-                  <div>
-                    <dt>First-year discount</dt>
-                    <dd>−{money(e.savings)}</dd>
-                  </div>
-                )}
-                <div>
-                  <dt>Recurring for this cycle</dt>
-                  <dd>{money(e.subscription)}</dd>
-                </div>
-                {e.once.map(([label, n]) => (
-                  <div key={label}>
-                    <dt>{label} · once</dt>
-                    <dd>{money(n)}</dd>
-                  </div>
-                ))}
-                <div>
-                  <dt>One-time total</dt>
-                  <dd>{money(e.oneTime)}</dd>
-                </div>
-                <div>
-                  <dt>Upfront before GST</dt>
-                  <dd>{money(e.upfront)}</dd>
-                </div>
-                <div>
-                  <dt>Estimated GST at {policy.tax}%</dt>
-                  <dd>{money(e.tax)}</dd>
-                </div>
-                <div>
-                  <dt>Upfront incl. GST</dt>
-                  <dd data-total>{money(e.total)}</dd>
-                </div>
-              </dl>
-              <p>
-                Renewal every {e.term.months === 1 ? "month" : e.term.months + " months"} at today’s regular
-                rates — {money(e.renewal)} before GST, {money(e.renewalTotal)} with estimated GST.
-              </p>
-            </div>
-            <details>
-              <summary>Scope and excluded costs</summary>
-              <p>
-                {e.plan.pages} {e.plan.pages === 1 ? "page" : "pages"}, {e.plan.rounds + c.revision} design{" "}
-                {e.plan.rounds + c.revision === 1 ? "round" : "rounds"},{" "}
-                {e.plan.visits + (c.capacity ? 20000 : 0)} visits/month, {e.plan.gb + (c.capacity ? 10 : 0)}{" "}
-                GB and {e.plan.minutes + (c.support ? 60 : 0)} minutes/month.
-              </p>
-              <p>
-                Third-party expenses outside totals —{" "}
-                {e.thirdParty.join(", ") || "Any provider fees are paid separately"}.
-              </p>
-            </details>
-            <p>Individual quotes excluded — {e.quotes.join(", ") || "None selected"}.</p>
-            <small>
-              GST is an estimate. We’ll confirm taxes, scope and supplier costs before quoting. No payment is
-              taken.
-            </small>
-            <a className="cta" href={estimateEnquiry(c, e)} target="_blank" rel="noopener noreferrer">
-              Discuss on WhatsApp ↗
-            </a>
-          </aside>
+    <aside className="estimate-total">
+      <h3>Your first-year estimate</h3>
+      <div className="estimate-rows">
+        <div className="estimate-row">
+          <span>Website plan (regular annual)</span>
+          <span>{e.annual ? money(e.annual) : "To be scoped"}</span>
+        </div>
+        <div className="estimate-row saving">
+          <span>Launch offer</span>
+          <span>{e.savings ? "−" + money(e.savings) : "—"}</span>
+        </div>
+        <div className="estimate-row">
+          <span>One-time launch kit</span>
+          <span>{money(e.fee)}</span>
         </div>
       </div>
-    </section>
+      {e.quotes.length > 0 && (
+        <div className="quote-summary">
+          <span>Additional scope to discuss</span>
+          <Features items={e.quotes} />
+        </div>
+      )}
+      <div role="status" aria-atomic="true">
+        <div className="total-label">
+          {e.quotes.length ? "Subtotal for priced items only" : "Annual prepaid + one-time charges"}
+        </div>
+        <div className="total-amount">{e.total}</div>
+      </div>
+      <small>
+        GST extra, where applicable. Additional scope and domain charges are not included unless priced above.
+        Final scope, costs and offer eligibility confirmed in conversation.
+      </small>
+      <a href={e.href} target="_blank" rel="noopener noreferrer" className="btn peach">
+        Discuss this estimate ↗
+      </a>
+    </aside>
+  );
+}
+
+export function Explorer() {
+  const [selection, setSelection] = useState(initial);
+  const update = (patch: Partial<Selection>) => setSelection((prev) => ({ ...prev, ...patch }));
+  const { business, plan, extras, kit, offer, domain } = selection;
+  const custom = plan === "Custom";
+  return (
+    <>
+      <section className="section" id="pricing">
+        <div className="frame">
+          <div className="pricing-heading">
+            <h2>A starting point for every business.</h2>
+            <p className="lead">Choose a website subscription that fits your current needs.</p>
+          </div>
+          <div className="plans">
+            {plans.map((p) => {
+              const featured = p.name === "Business";
+              return (
+                <article key={p.name} className={featured ? "plan featured" : "plan"}>
+                  <h3>{p.name}</h3>
+                  <p className="plan-description">{p.description}</p>
+                  <div className="plan-price-wrap">
+                    <span className="launch-label">Launch offer · 20% off</span>
+                    <div className="plan-amount">
+                      <s>
+                        <span className="sr-only">Regular price </span>
+                        {money(p.price)}
+                      </s>
+                      <strong>{money(p.launch)}</strong>
+                      <span>/mo</span>
+                    </div>
+                    <p className="annual">
+                      <strong>{money(p.launch * 12)}</strong> first-year prepaid
+                      <br />
+                      <span>Regular annual price {money(p.price * 12)}</span>
+                    </p>
+                  </div>
+                  <Features items={p.features} />
+                  <a
+                    className={featured ? "btn peach" : "btn"}
+                    href="#estimate"
+                    onClick={() => update({ plan: p.name })}
+                  >
+                    Choose {p.name} →
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+          <p className="fine">
+            12-month prepaid commitment. Launch monthly equivalents are rounded down to whole rupees.
+            Indicative pricing excludes GST and separately scoped domain registration, third-party fees or
+            additional work. Renewal is at the applicable regular price. Final deliverables are agreed before
+            starting.
+          </p>
+          <div id="estimate" tabIndex={-1} className="estimate">
+            <div className="estimate-controls">
+              <h2>Build your estimate.</h2>
+              <p className="lead">
+                Start with a website plan or tell us about a custom project. Choose the capabilities you may
+                need.
+              </p>
+              <div className="field">
+                <label htmlFor="business-type">
+                  Type of business <span className="optional">(optional)</span>
+                </label>
+                <select
+                  id="business-type"
+                  value={business}
+                  onChange={(e) => update({ business: e.target.value })}
+                >
+                  <option value="">Select your business type</option>
+                  {industries.map((i) => (
+                    <option key={i}>{i}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="plan-choice">Website or project</label>
+                <select id="plan-choice" value={plan} onChange={(e) => update({ plan: e.target.value })}>
+                  {plans.map((p) => (
+                    <option key={p.name} value={p.name}>
+                      {p.name} — {money(offer ? p.launch : p.price)}/month{offer ? " launch offer" : ""}
+                    </option>
+                  ))}
+                  <option value="Custom">Custom project — request a quote</option>
+                </select>
+              </div>
+              <fieldset className="est-addons">
+                <legend>What else would you like?</legend>
+                <p className="field-note">Optional capabilities, quoted separately where needed.</p>
+                <div className="addon-grid">
+                  {capabilities.map((item) => (
+                    <label key={item}>
+                      <input
+                        type="checkbox"
+                        checked={extras.includes(item)}
+                        onChange={(e) =>
+                          update({
+                            extras: e.target.checked ? [...extras, item] : extras.filter((x) => x !== item),
+                          })
+                        }
+                      />
+                      <span>{item}</span>
+                    </label>
+                  ))}
+                </div>
+                {plan === "Advanced" && extras.includes(capabilities[0]) && (
+                  <p id="cms-note">
+                    Advanced already supports agreed content management; any extra CMS requirements can be
+                    scoped separately.
+                  </p>
+                )}
+              </fieldset>
+              <div className="field">
+                <label htmlFor="domain-choice">Domain name</label>
+                <select
+                  id="domain-choice"
+                  value={domain}
+                  onChange={(e) => update({ domain: e.target.value })}
+                >
+                  {domains.map((d) => (
+                    <option key={d}>{d}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="kit-choice">
+                  Business Launch Kit <span className="optional">(optional)</span>
+                </label>
+                <select id="kit-choice" value={kit} onChange={(e) => update({ kit: e.target.value })}>
+                  <option value="">No kit</option>
+                  {kits.map((k) => (
+                    <option key={k.name} value={k.name}>
+                      {k.name} — {money(k.price)} one-time
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={!custom && offer}
+                  disabled={custom}
+                  onChange={(e) => update({ offer: e.target.checked })}
+                />{" "}
+                Include the first-year launch offer
+              </label>
+            </div>
+            <Summary selection={selection} />
+          </div>
+        </div>
+      </section>
+      <section className="section launch" id="launch-kit">
+        <div className="frame kit-inner">
+          <div>
+            <h2>
+              Start with an <em>identity.</em>
+            </h2>
+            <p className="lead">
+              Launching something new? The optional Business Launch Kit helps establish a consistent brand
+              before it goes digital.
+            </p>
+            <p className="fine">One-time pricing, separate from website subscriptions.</p>
+          </div>
+          <div className="kits">
+            {kits.map((k) => (
+              <article className="kit" key={k.name}>
+                <h3>{k.name}</h3>
+                <strong>{money(k.price)}</strong>
+                <Features items={k.features} />
+                <a className="btn secondary" href="#estimate" onClick={() => update({ kit: k.name })}>
+                  Add to estimate<span className="sr-only"> — {k.name}</span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

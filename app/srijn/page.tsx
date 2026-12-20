@@ -1,25 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { SectionDivider } from "@/components/brand/section-divider";
 import { serviceName, siteConfig } from "@/lib/site";
-import {
-  base,
-  estimate,
-  genericEnquiry,
-  kitEnquiry,
-  kitItems,
-  kits,
-  money as rupees,
-  planEnquiry,
-  plans,
-  policy,
-} from "./prices";
 import { Explorer } from "./explorer";
-import "./pricing.css";
-
+import { Journey } from "./journey";
+import { plans, money, whatsapp } from "./prices";
 import "./srijn.css";
-
 const description =
   "Explore SRIJN, OUMATRA’s subscription service for custom websites, apps and business software. Compare indicative costs and discuss your project.";
 const social = {
@@ -37,347 +22,388 @@ export const metadata: Metadata = {
   twitter: { ...social, card: "summary" },
 };
 
-const services = [
-  ["Websites", "Introduce your business, show your work and make it easy to get in touch."],
-  [
-    "Websites you can edit",
-    "Use a content management system (CMS) to publish pages, articles and updates yourself.",
-  ],
-  ["E-commerce", "Show your products, accept payments and manage orders online."],
-  [
-    "Mobile applications",
-    "Give customers a convenient way to book, order or stay connected on iOS and Android.",
-  ],
-  ["Business software", "Bring customer records, team tasks and reporting into one place."],
-  ["AI solutions", "Help your team find answers in documents or respond to common enquiries."],
-  [
-    "Custom integrations",
-    "Connect your existing tools so your team spends less time entering the same information twice.",
-  ],
-];
 const work = [
   {
     name: "KLANS",
-    description: "Our local community app",
+    description: "Community platform & mobile app",
     href: siteConfig.products.klans,
-    mark: "/companies/klans-logo.png",
     screenshot: "/work/klans-desktop.jpg",
   },
   {
     name: "MEMRY",
-    description: "Our AI product for the home",
+    description: "AI-powered personal memory assistant",
     href: siteConfig.products.memry,
-    mark: "/companies/memry-mark.png",
     screenshot: "/work/memry-desktop.jpg",
   },
   {
     name: "Spinecia Rehab",
-    description: "Client website for a physiotherapy clinic",
+    description: "Healthcare website",
     href: "https://spineciarehab.com/",
-    mark: "/work/spinecia-mark.png",
     screenshot: "/work/spinecia-desktop.jpg",
   },
 ];
 
-const steps = [
-  ["Discuss your needs", "Tell us about your customers, goals and budget."],
-  ["Review your proposal", "See what we recommend, how long it will take and what it will cost."],
-  ["Approve the design", "Agree on the design, scope, price and terms before we build."],
-  ["Launch and grow", "We build, test, launch and maintain your technology."],
-];
-const questions = [
+const basic = plans[0];
+const faq = [
   [
-    "Will my website have a unique design?",
-    "Yes. Even for a single page, we design the layout around your business, audience and content.",
+    "Will my website use a template?",
+    "No. Our approach is to create a design for your specific business, using reusable engineering foundations behind the scenes.",
   ],
   [
-    "Is hosting included?",
-    "The website plan includes managed hosting and SSL within the stated limits. We’ll discuss options with you if you need more capacity.",
+    "How does billing work?",
+    `Our proposed basic website entry plan is ${money(basic.price)} per month equivalent, prepaid for 12 months at ${money(basic.price * 12)} before applicable GST. Eligible launch customers can receive 20% off the first year.`,
   ],
   [
     "Can I use my existing domain?",
-    "Yes. We can connect your domain. You keep ownership and continue to pay your registrar for renewals.",
+    "Yes. Existing-domain connection is part of the planned website scope; new registrations and third-party fees are separate where required.",
   ],
   [
-    "Can I upgrade my subscription?",
-    "Yes. We’ll review your needs and explain any changes to the price, timing and terms before you decide.",
+    "What if my requirements grow?",
+    "We can explore additional features, e-commerce, apps or AI. We agree scope and separate pricing before proceeding.",
   ],
   [
-    "What if I cancel or don’t renew?",
-    "Cancellation, refunds and handover terms are still under review. Your proposal will explain notice periods, when hosting ends, which files and data you can take with you and any migration costs before you commit.",
+    "What is included in the website subscription?",
+    "Customer-specific design, responsive development, managed hosting, SSL, existing-domain connection and agreed ongoing care. The exact features and deliverables depend on your chosen plan and confirmed project scope.",
   ],
   [
-    "Can I request additional features?",
-    "Yes. We’ll estimate the work and ask for your approval before starting anything outside your agreed scope.",
+    "How long will it take to launch my website?",
+    "We agree the delivery timeline after discussing your requirements, content and feedback. A straightforward website and a complex application will have different timelines.",
   ],
   [
-    "Are there other costs?",
-    "Domain renewals, email accounts, licensed content, payment processing and third-party services may cost extra. Your proposal will identify separate charges and who bills you.",
+    "Can I request changes after launch?",
+    "Yes. Agreed minor updates and maintenance are covered within your plan's scope. We discuss and price additional feature development separately before work begins.",
   ],
   [
-    "How do I get started?",
-    "Contact OUMATRA with a short description of your business and what you’d like to achieve. We’ll discuss the details with you.",
+    "Can I update content myself?",
+    "We can include content management in the appropriate website plan and scope. This is especially useful for businesses that publish regular updates, products, articles or listings.",
+  ],
+  [
+    "Can you build an online store or mobile app?",
+    "Yes. E-commerce, mobile apps, payment gateways, reservation systems, AI and business software are assessed individually. We propose a suitable subscription or hybrid development model rather than promising every solution under a basic website plan.",
+  ],
+  [
+    "Is the Business Launch Kit compulsory?",
+    "No. It is an optional one-time service for businesses that need help establishing their branding and digital presence. If you have your own brand assets, you can start directly with a website.",
+  ],
+  [
+    "Are hosting and domain registration included?",
+    "Managed hosting and SSL for the agreed website scope are included. Domain registration, renewal, business email, external subscriptions and transaction fees may involve separate supplier charges.",
+  ],
+  [
+    "What happens after the first year?",
+    "We discuss renewal, upgrades and any transition arrangements before your commitment ends. The launch offer is for the eligible first year, with subsequent pricing and terms confirmed before renewal.",
+  ],
+  [
+    "Can I stop the subscription or transfer my site?",
+    "The entry website plan has a 12-month prepaid commitment. Cancellation, migration and source-code arrangements are agreed in the project proposal before you sign up.",
+  ],
+  [
+    "Who owns the website and my data?",
+    "We agree data, domain, source-code ownership and exit arrangements up front in the project agreement.",
   ],
 ];
+const services = [
+  [
+    "▤",
+    "Websites & digital presence",
+    "Original designs, responsive development and managed hosting. Optional content management for businesses that publish frequently.",
+  ],
+  ["▦", "E-commerce", "Product catalogues, storefronts, payments and order workflows."],
+  ["▯", "Mobile apps", "Thoughtfully designed iOS and Android experiences."],
+  ["◫", "Business software", "Dashboards, internal tools, booking, CRM and custom integrations."],
+  ["✧", "AI solutions", "Intelligent assistants, business automation and knowledge applications."],
+];
+const steps = [
+  ["Let's talk", "Share what your business does, the audience you want to reach and what you need."],
+  [
+    "Agree the right scope",
+    "We'll discuss design direction, subscription, timelines and any separately priced features.",
+  ],
+  ["Build & launch", "We design, develop and prepare your technology for launch with your feedback."],
+  ["Keep growing", "Continue receiving agreed care, and explore the next capabilities when you're ready."],
+];
+const benefits = [
+  ["Made specifically for you.", "Customer-specific design, not a template with a new logo."],
+  ["One technology partner.", "Design, development, hosting and scoped ongoing care."],
+  ["Room to evolve.", "Add new capabilities through separately agreed upgrades as your business grows."],
+];
+const partnership = [
+  ["Design & development", "Start with an agreed project tailored to your business."],
+  ["Hosting & care", "Managed website hosting, SSL, maintenance and agreed support."],
+  ["Evolution", "Discuss new capabilities and separately priced upgrades when you need them."],
+];
 
-function DiscussProject() {
+function Comparison() {
   return (
-    <a className="about-wire__primary" href={genericEnquiry} target="_blank" rel="noopener noreferrer">
-      Discuss Your Project <span aria-hidden="true">→</span>
-    </a>
+    <section id="why-subscribe" className="section model">
+      <div className="frame">
+        <div className="model-head">
+          <h2>
+            Subscription isn&apos;t just
+            <br />a payment plan.
+            <br />
+            <em>It&apos;s a different approach.</em>
+          </h2>
+          <p className="lead">
+            When you&apos;re starting a business, your capital should go into building the business — not only
+            its technology. SRIJN brings development and ongoing care into one managed relationship.
+          </p>
+        </div>
+        <div className="model-comparison">
+          <article className="model-side">
+            <span className="model-caption">Traditional project</span>
+            <div className="model-figure">
+              ₹30,000<span>illustrative initial build</span>
+            </div>
+            <ul>
+              <li>Initial development project</li>
+              <li>Hosting and maintenance often separate</li>
+              <li>New requirements typically quoted separately</li>
+            </ul>
+          </article>
+          <article className="model-side model-srijn">
+            <span className="model-caption">SRIJN subscription</span>
+            <div className="model-figure">
+              {money(basic.price)}
+              <span>/month equivalent</span>
+            </div>
+            <p className="model-annual">
+              {money(basic.price * 12)} prepaid for the first year, before launch offer
+            </p>
+            <ul>
+              <li>Custom-designed basic website</li>
+              <li>Managed hosting and scoped ongoing care</li>
+              <li>Explore upgrades as your needs grow</li>
+            </ul>
+          </article>
+        </div>
+        <p className="model-note">
+          Illustrative first-year entry-point comparison, not a like-for-like quotation. Actual scope and
+          ongoing costs vary. GST and separately agreed charges are excluded.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Identity() {
+  return (
+    <section id="unique-design" className="section">
+      <div className="frame">
+        <div className="statement">
+          <h2>
+            Technology that feels <em>like your business.</em>
+          </h2>
+          <p className="lead">
+            SRIJN is how OUMATRA makes thoughtfully designed technology more accessible. Start with what you
+            need today, and build further when the time is right.
+          </p>
+        </div>
+        <div className="benefits">
+          {benefits.map(([title, copy]) => (
+            <div key={title} className="benefit">
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </div>
+          ))}
+        </div>
+        <div className="identity-exhibit">
+          <div className="identity-copy">
+            <h3>
+              One foundation.
+              <br />
+              <em>Infinite expressions.</em>
+            </h3>
+            <p>
+              We reuse engineering foundations — not the look of your business. Your brand, audience and goals
+              shape the actual design.
+            </p>
+          </div>
+          <div className="identity-art" aria-hidden="true">
+            {["Editorial.", "Expressive.", "Understated."].map((label, i) => (
+              <div key={label} className={"identity-sheet sheet-" + ["one", "two", "three"][i]}>
+                <div className={i === 1 ? "sheet-circle" : "sheet-photo"} />
+                <div className="sheet-label">{label}</div>
+                <div className="sheet-lines" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <>
+      <section className="section capabilities" id="services">
+        <div className="frame">
+          <div className="service-heading">
+            <h2>
+              What can we
+              <br />
+              create for you?
+            </h2>
+            <p className="lead">
+              From your first online presence to the tools that help you run, serve and grow your business.
+            </p>
+          </div>
+          <div className="services">
+            {services.map(([symbol, title, copy], i) => (
+              <article className={i === 0 ? "service feature" : "service"} key={title}>
+                <div>
+                  <div className="service-symbol" aria-hidden="true">
+                    {symbol}
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+                {i === 0 && <strong>From {money(basic.price)}/month</strong>}
+              </article>
+            ))}
+          </div>
+          <p className="fine">
+            Applications, e-commerce, AI, payment integrations and custom software are scoped and priced
+            separately.
+          </p>
+        </div>
+      </section>
+      <section className="section partnership" id="partnership">
+        <div className="frame partnership-inner">
+          <div>
+            <h2>
+              We build it.
+              <br />
+              <em>We stay with you.</em>
+            </h2>
+            <p className="lead">
+              The subscription is for an agreed scope of development and ongoing care, not access to a DIY
+              website builder.
+            </p>
+          </div>
+          <div className="partnership-list">
+            {partnership.map(([title, copy]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Portfolio() {
+  return (
+    <section className="section work" id="our-work">
+      <div className="frame">
+        <div className="service-heading">
+          <h2>
+            Real work.
+            <br />
+            <em>Different by design.</em>
+          </h2>
+          <p className="lead">
+            A look at technology and digital experiences from OUMATRA&apos;s portfolio — not SRIJN
+            subscription customers.
+          </p>
+        </div>
+        <div className="work-grid">
+          {work.map(({ name, description, href, screenshot }) => (
+            <article key={name} className={"work-project " + name.split(" ")[0].toLowerCase()}>
+              <div className="work-shot">
+                <Image
+                  alt={name + " website screenshot"}
+                  src={screenshot}
+                  width={1440}
+                  height={900}
+                  sizes="(max-width:700px) 90vw, 360px"
+                />
+              </div>
+              <div className="work-info">
+                <div>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                </div>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={"Explore " + name + " website"}
+                >
+                  Explore ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function Srijn() {
   return (
     <main id="main-content" tabIndex={-1} className="srijn">
-      <section className="srijn-intro">
-        {["left", "right"].map((side) => (
-          <Image
-            key={side}
-            className={`contact-wire__edge contact-wire__edge--${side}`}
-            src={`/brand/about/about-hero-wave-${side}.svg`}
-            width={360}
-            height={520}
-            alt=""
-          />
-        ))}
+      <Journey />
+      <Comparison />
+      <Identity />
+      <Services />
+      <Explorer />
+      <Portfolio />
+      <section id="how-it-works" className="section steps">
         <div className="frame">
-          <p className="eyebrow">{serviceName}</p>
-          <h1>
-            Your business deserves <em>its own technology.</em>
-          </h1>
-          <p>
-            OUMATRA designs, builds and maintains custom websites, apps and business software through one
-            managed subscription.
-          </p>
-          <p className="srijn-rate">
-            Websites starting at <strong>{rupees(plans[0].price)}/month</strong>, billed annually.
-          </p>
-          <div className="srijn-actions">
-            <DiscussProject />
-            <a className="about-wire__secondary" href="#pricing">
-              Explore Pricing <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="srijn-benefits">
-        <div className="frame srijn-split">
-          <div>
-            <h2>
-              Made for you.
-              <br />
-              <em>Built to grow.</em>
-            </h2>
-            <p>
-              SRIJN takes its name from <span lang="sa">सृजन</span>, the Sanskrit word for creation. Every
-              design starts with your customers and what they need to do.
-            </p>
-          </div>
-          <dl>
-            <div>
-              <dt>A predictable cost</dt>
-              <dd>
-                A subscription can lower the initial cost of a custom build. Your proposal sets out each
-                payment so you can compare the total over time.
-              </dd>
-            </div>
-            <div>
-              <dt>Ongoing care</dt>
-              <dd>
-                After launch, we take care of hosting, security updates and maintenance. You can reach us for
-                support.
-              </dd>
-            </div>
-            <div>
-              <dt>Room to grow</dt>
-              <dd>Start with a website. Add bookings or online payments when you’re ready.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section className="frame srijn-block srijn-catalogue">
-        <h2>What we build</h2>
-        <dl>
-          {services.map(([name, detail]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section id="work" className="frame srijn-work" aria-labelledby="work-title">
-        <h2 id="work-title">Built by OUMATRA</h2>
-        <ul>
-          {work.map(({ name, description, href, mark, screenshot }) => (
-            <li key={name}>
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                <Image
-                  className="srijn-work-screen"
-                  src={screenshot}
-                  alt={name + " homepage"}
-                  width={1440}
-                  height={900}
-                  sizes="(max-width: 700px) 89vw, (max-width: 1200px) 30vw, 360px"
-                />
-                <span className="srijn-work-caption">
-                  <Image src={mark} width={38} height={38} alt="" />
-                  <span>
-                    <strong>{name}</strong>
-                    <span>{description}</span>
-                  </span>
-                  <span aria-hidden="true">↗</span>
-                  <span className="sr-only">Opens in a new tab</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="pricing" className="srijn-block srijn-sales" tabIndex={-1}>
-        <div className="frame">
-          <h2>Website pricing</h2>
-          <p>
-            Every plan includes a unique, responsive design, managed hosting, SSL, domain connection, security
-            updates and bug fixes.
-          </p>
-          <div className="cards">
-            {plans.map((plan, tier) => {
-              const annual = estimate({ ...base, tier });
-              return (
-                <article key={plan.name} className={tier === 1 ? "featured" : ""}>
-                  <h3>{plan.name}</h3>
-                  <div>
-                    <p className="offer-label">Launch Offer — {policy.discount}% OFF</p>
-                    <p>
-                      <s>{rupees(plan.price)}/month</s>
-                    </p>
-                    <b>{rupees(annual.monthly)}</b> /month
-                    <p>
-                      <strong>{rupees(annual.subscription)}</strong> prepaid for year one
-                    </p>
-                  </div>
-                  <ul>
-                    {plan.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                  <details>
-                    <summary>Plan limits</summary>
-                    <p>
-                      {tier === 0 ? "One page with up to six sections" : "Up to " + plan.pages + " pages"},{" "}
-                      {plan.rounds} design {plan.rounds === 1 ? "round" : "rounds"},{" "}
-                      {plan.visits.toLocaleString("en-IN")} visits per month and {plan.gb} GB of storage.
-                      Includes {plan.minutes} minutes of minor edits per month. Unused minutes expire monthly.
-                    </p>
-                  </details>
-                  <small>
-                    Annual prepayment only. Renews at the applicable regular rate, currently{" "}
-                    {rupees(annual.renewal)} a year before GST.
-                  </small>
-                  <a className="cta" href={planEnquiry(plan)} target="_blank" rel="noopener noreferrer">
-                    Discuss {plan.name} ↗
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-          <p>
-            Subject to founder approval, the first {policy.cohort} paying customers would receive the discount
-            on their annual website subscription for the first year only. GST is extra. Launch Kits, add-ons
-            and third-party expenses are excluded.
-          </p>
-          <p>Custom stores, mobile apps, AI and business software are scoped and quoted separately.</p>
-          <a className="about-wire__secondary estimate-link" href="#builder">
-            Estimate your subscription ↓
-          </a>
-        </div>
-      </section>
-
-      <section className="srijn-block srijn-sales srijn-kit">
-        <div className="frame">
-          <h2>Business Launch Kit</h2>
-          <p>Optional one-time services, priced separately from your website subscription.</p>
-          <div className="cards">
-            {kits.slice(1).map((kit, i) => (
-              <article key={kit.name}>
-                <h3>{kit.name}</h3>
-                <div>
-                  <b>{rupees(kit.fee)}</b> once
-                </div>
-                <ul>
-                  {i > 0 && <li>Everything in {kits[i].name}</li>}
-                  {kitItems.slice(kits[i].count, kit.count).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <a className="cta" href={kitEnquiry(kit)} target="_blank" rel="noopener noreferrer">
-                  Discuss {kit.name} ↗
-                </a>
+          <h2>
+            From our first conversation
+            <br />
+            <em>to your digital launch.</em>
+          </h2>
+          <div className="steps-grid">
+            {steps.map(([title, copy], i) => (
+              <article key={title}>
+                <div className="step-icon">0{i + 1}</div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
               </article>
             ))}
           </div>
-          <p>
-            Prices exclude applicable GST. Domain registration and renewals, mailbox fees and licensing costs
-            are separate. We quote complex branding work individually.
-          </p>
         </div>
       </section>
-
-      <Explorer />
-
-      <section className="srijn-process srijn-block">
-        <div className="frame">
-          <h2>How it works</h2>
-          <ol className="srijn-columns">
-            {steps.map(([name, detail], index) => (
-              <li key={name}>
-                <span aria-hidden="true">0{index + 1}</span>
-                <h3>{name}</h3>
-                <p>{detail}</p>
-              </li>
+      <section id="faq" className="section">
+        <div className="frame faq">
+          <div>
+            <h2>
+              Good to <em>know.</em>
+            </h2>
+            <p className="lead">A few things to know before we start.</p>
+          </div>
+          <div>
+            {faq.map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
-
-      <section className="frame srijn-block srijn-split srijn-faq">
-        <div>
-          <h2>Common questions</h2>
-          <p>
-            Your individual proposal will set out service terms, billing, renewal and cancellation before you
-            commit.
-          </p>
-          <p>
-            <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Website Terms of Use</Link>
-          </p>
-        </div>
-        <div>
-          {questions.map(([question, answer]) => (
-            <details key={question}>
-              <summary>{question}</summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="srijn-close about-wire__promise">
-        <div className="about-wire__promise-rings" aria-hidden="true" />
+      <section className="closing" id="contact">
         <div className="frame">
           <h2>
-            Let’s build something <em>for your business.</em>
+            Let&apos;s create something <em>worth building.</em>
           </h2>
-          <SectionDivider />
-          <div className="srijn-actions">
-            <DiscussProject />
-          </div>
+          <p>Tell us about your business. We&apos;ll help you find the right starting point.</p>
+          <a
+            className="btn peach"
+            href={whatsapp("Hi OUMATRA, I'd like to discuss my business and find the right SRIJN plan.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Talk to us on WhatsApp ↗
+          </a>
         </div>
       </section>
     </main>
