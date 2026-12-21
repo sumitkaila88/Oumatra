@@ -31,10 +31,23 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/companies", destination: "/products", permanent: true }];
+    return [
+      { source: "/companies", destination: "/products", permanent: true },
+      ...["/technology-subscriptions", "/technology-subscriptions/rfp", "/technology-subscriptions/guide", "/srijn/rfp", "/srijn/guide"].map((source) => ({
+        source,
+        destination: "/srijn",
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: [...securityHeaders] }];
+    const headers = [...securityHeaders];
+    return [{
+      source: "/(.*)",
+      headers: process.env.VERCEL_ENV === "preview"
+        ? [...headers, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
+        : headers,
+    }];
   },
 };
 

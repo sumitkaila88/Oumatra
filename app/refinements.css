@@ -265,7 +265,10 @@
     gap: 0;
   }
 
-  .nav--open { display: flex; }
+  /* A filtered parent would constrain the fixed overlay to the header height. */
+  .header--menu-open { backdrop-filter: none; }
+  .nav--open { display: flex; overflow-y: auto; overscroll-behavior: contain; }
+  .nav--open a { flex-shrink: 0; }
   .nav a { padding: 1.15rem 0; border-bottom: 1px solid rgba(14, 61, 74, .1); font-family: var(--serif); font-size: clamp(1.55rem, 5vw, 2.2rem); font-weight: 400; letter-spacing: -.01em; text-transform: none; }
   .nav a::after { top: 50%; right: auto; bottom: auto; left: -.9rem; width: 3px; height: 0; transform: translateY(-50%) scaleY(0); transform-origin: center top; transition: height 220ms ease, transform 220ms ease; }
   .nav a:hover::after,

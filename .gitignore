@@ -26,3 +26,6 @@ next-env.d.ts
 
 # deployment tooling
 .vercel
+
+# Local founder review material
+/docs/technology-subscription/

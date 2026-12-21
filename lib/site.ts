@@ -18,10 +18,13 @@ export const siteConfig = {
   socialLinks,
 } as const;
 
+export const serviceName = "SRIJN";
+
 export const primaryNavigation = [
   ["About", "/about"],
   ["Products", "/products"],
   ["Studio", "/studio"],
+  [serviceName, "/srijn"],
   ["Contact", "/contact"],
 ] as const;
 

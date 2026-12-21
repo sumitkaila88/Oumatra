@@ -228,3 +228,21 @@
 @media(max-width:720px){.footer-reference__main{grid-template-columns:1fr}.footer-reference__brand{max-width:38rem}.footer-reference__nav,.footer-reference__connect{padding:1.5rem 0 0;border-top:1px solid rgba(243,240,235,.16);border-left:0}.footer-reference__connect{grid-column:auto}.footer-reference__base{align-items:flex-start;flex-direction:column;gap:.75rem}.footer-reference__base>p{line-height:1.9}}
 @media(max-width:420px){.footer-reference__main{padding-top:2.25rem;padding-bottom:2rem}.footer-reference__brand{align-items:start;grid-template-columns:4.75rem 1px minmax(0,1fr);gap:.9rem}.footer-reference__symbol img{width:4.75rem}.footer-reference__divider{height:6.5rem}.footer-reference__identity>a{width:min(13rem,100%)}.footer-reference__identity p{font-size:.8rem}.footer-reference__identity small{margin-top:.75rem;font-size:.63rem}.footer-reference__contact{font-size:.58rem}.footer-reference__copyright{align-items:flex-start;flex-direction:column;gap:.5rem}.footer-reference__base>p{letter-spacing:.12em}.footer-reference__base i{margin:0 .35rem}}
 @media(prefers-reduced-motion:reduce){.footer-reference__nav a::after,.footer-reference__contact b,.footer-reference__socials>a{transition:none}.footer-reference__socials>a:hover{transform:none}}
+
+.subscription-promo {
+  background: #10353c url("/companies/klans-panel-background.png") center / cover;
+  color: var(--ivory);
+  padding: clamp(3rem, 7vw, 7rem) 0;
+}
+.subscription-promo .frame { display: flex; gap: 2rem; align-items: center; justify-content: space-between }
+.subscription-promo p { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #f6bd9e }
+.subscription-promo h2 { margin-top: 1.2rem; font: 400 clamp(2rem, 4vw, 3.8rem)/1.14 var(--font-source-serif), Georgia, serif; letter-spacing: -.04em }
+.subscription-promo .frame > div:last-child { max-width: 24rem; line-height: 1.8; padding: 1rem; background: #10353ccc; border-radius: .8rem }
+.subscription-promo a { display: block; margin-top: 1rem; color: #ffcfad; font-weight: 700 }
+.subscription-promo a:hover { text-decoration: underline }
+@media(max-width: 900px) { .subscription-promo .frame { flex-direction: column; align-items: start } }
+@media(min-width: 851px) and (max-width: 1060px) {
+  .header .nav { gap: 1rem }
+  .header .nav a { font-size: .68rem; letter-spacing: .08em }
+  .header .header__logo { width: 10rem }
+}
