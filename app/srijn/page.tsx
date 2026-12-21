@@ -102,17 +102,55 @@ const faq = [
     "We agree data, domain, source-code ownership and exit arrangements up front in the project agreement.",
   ],
 ];
+const serviceIcons = {
+  website: (
+    <>
+      <rect x="2" y="3" width="20" height="14" rx="2" />
+      <path d="M12 17v4m-4 0h8" />
+    </>
+  ),
+  commerce: (
+    <>
+      <path d="M4.5 7h15l1.3 12.8A2 2 0 0 1 18.8 22H5.2a2 2 0 0 1-2-2.2L4.5 7Z" />
+      <path d="M8.5 10V5.5a3.5 3.5 0 0 1 7 0V10" />
+    </>
+  ),
+  mobile: (
+    <>
+      <rect x="5.5" y="2" width="13" height="20" rx="2.5" />
+      <path d="M10.5 5h3M12 19h.01" />
+    </>
+  ),
+  dashboard: (
+    <>
+      <rect x="3" y="3" width="7" height="10" rx="1.5" />
+      <rect x="14" y="3" width="7" height="6" rx="1.5" />
+      <rect x="3" y="17" width="7" height="4" rx="1.5" />
+      <rect x="14" y="13" width="7" height="8" rx="1.5" />
+    </>
+  ),
+  ai: (
+    <>
+      <path d="M12 5a3 3 0 0 0-6 0v.5a4 4 0 0 0-2.5 6.3 4.5 4.5 0 0 0 1 7.2 4 4 0 0 0 7.5-2V5Z" />
+      <path d="M6 5.5A3 3 0 0 0 8 8m4 4a4 4 0 0 0-4 4m4-8h4V5m-4 7h7m-7 4h4v3" />
+      <circle cx="16" cy="3.5" r="1.5" />
+      <circle cx="20.5" cy="12" r="1.5" />
+      <circle cx="16" cy="20.5" r="1.5" />
+    </>
+  ),
+};
+
 const services = [
   [
-    "▤",
+    "website",
     "Websites & digital presence",
     "Original designs, responsive development and managed hosting. Optional content management for businesses that publish frequently.",
   ],
-  ["▦", "E-commerce", "Product catalogues, storefronts, payments and order workflows."],
-  ["▯", "Mobile apps", "Thoughtfully designed iOS and Android experiences."],
-  ["◫", "Business software", "Dashboards, internal tools, booking, CRM and custom integrations."],
-  ["✧", "AI solutions", "Intelligent assistants, business automation and knowledge applications."],
-];
+  ["commerce", "E-commerce", "Product catalogues, storefronts, payments and order workflows."],
+  ["mobile", "Mobile apps", "Thoughtfully designed iOS and Android experiences."],
+  ["dashboard", "Business software", "Dashboards, internal tools, booking, CRM and custom integrations."],
+  ["ai", "AI solutions", "Intelligent assistants, business automation and knowledge applications."],
+] as const;
 const steps = [
   ["Let's talk", "Share what your business does, the audience you want to reach and what you need."],
   [
@@ -250,11 +288,22 @@ function Services() {
             </p>
           </div>
           <div className="services">
-            {services.map(([symbol, title, copy], i) => (
+            {services.map(([icon, title, copy], i) => (
               <article className={i === 0 ? "service feature" : "service"} key={title}>
                 <div>
                   <div className="service-symbol" aria-hidden="true">
-                    {symbol}
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      {serviceIcons[icon]}
+                    </svg>
                   </div>
                   <h3>{title}</h3>
                   <p>{copy}</p>
