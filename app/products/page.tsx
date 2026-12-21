@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Our Products — OUMATRA" },
   description: "Explore KLANS for local communities and MEMRY for everyday memory.",
-  alternates: { canonical: "/companies" },
+  alternates: { canonical: "/products" },
 };
 
 type IconName = "people" | "activity" | "posts" | "location" | "understand" | "organize" | "remind" | "assist" | "status" | "calendar" | "website";

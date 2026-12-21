@@ -9,7 +9,7 @@ const socialLinks: Record<SocialPlatform, string | null> = {
 
 export const siteConfig = {
   name: "OUMATRA",
-  url: "https://oumatra.com",
+  url: "https://www.oumatra.com",
   contactEmail: "founders@oumatra.com",
   products: {
     klans: "https://klans.app/",

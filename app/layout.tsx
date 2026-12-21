@@ -23,6 +23,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
   metadataBase: new URL(siteConfig.url),
   title: {
     default: "OUMATRA — From Sound. Beyond Silence.",

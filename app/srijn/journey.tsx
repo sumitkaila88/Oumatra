@@ -188,6 +188,7 @@ export function Journey() {
               SRIJN <span lang="sa">सृजन</span>
             </div>
             <h1 key={title}>
+              <span className="sr-only">SRIJN by OUMATRA — Website development subscriptions in India. </span>
               {title}
               <br />
               <em>{emphasis}</em>
@@ -225,7 +226,8 @@ export function Journey() {
           </div>
         </div>
       </section>
-      <section className="static-story section" aria-label="Creation journey without animation">
+      <section className="static-story section" aria-labelledby="journey-heading">
+        <h2 id="journey-heading" className="sr-only">How your technology can grow</h2>
         <div className="frame">
           <div>
             <h3>Make it uniquely yours.</h3>

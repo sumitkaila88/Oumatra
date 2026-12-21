@@ -927,7 +927,7 @@
     bottom: 6px;
   }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+@media (prefers-reduced-motion: reduce), (max-height: 540px), (scripting: none) {
   .srijn .story {
     height: auto;
     min-height: 0;

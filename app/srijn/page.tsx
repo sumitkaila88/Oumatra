@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { serviceName, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { Explorer } from "./explorer";
 import { Journey } from "./journey";
 import { plans, money, whatsapp } from "./prices";
+import { SrijnSchema, title, description } from "./structured-data";
 import "./srijn.css";
-const description =
-  "Explore SRIJN, OUMATRA’s subscription service for custom websites, apps and business software. Compare indicative costs and discuss your project.";
+
 const social = {
-  title: serviceName + " | " + siteConfig.name,
+  title,
   description,
-  images: ["/brand/social/oumatra-social-avatar.png"],
+  images: [{ url: "/brand/social/oumatra-social-avatar.png", width: 512, height: 512, alt: siteConfig.name }],
 };
 
 export const metadata: Metadata = {
-  title: serviceName,
+  title: { absolute: title },
   description,
   alternates: { canonical: "/srijn" },
-  robots: { index: false, follow: false },
-  openGraph: { ...social, siteName: siteConfig.name, url: "/srijn", type: "website" },
+  openGraph: { ...social, siteName: siteConfig.name, url: "/srijn", locale: "en_IN", type: "website" },
   twitter: { ...social, card: "summary" },
 };
 
@@ -44,26 +43,28 @@ const work = [
 ];
 
 const basic = plans[0];
-const faq = [
+const faq: [question: string, answer: string, link?: [string, string]][] = [
   [
-    "Will my website use a template?",
-    "No. Our approach is to create a design for your specific business, using reusable engineering foundations behind the scenes.",
+    "Will OUMATRA design a custom website for my small business?",
+    "Yes. Every plan includes a design tailored to your brand, audience and goals. We reuse engineering components behind the scenes, so your site has its own look.",
   ],
   [
-    "How does billing work?",
-    `Our proposed basic website entry plan is ${money(basic.price)} per month equivalent, prepaid for 12 months at ${money(basic.price * 12)} before applicable GST. Eligible launch customers can receive 20% off the first year.`,
+    "Can I get a website for under ₹10,000 in India?",
+    `Eligible customers can get the Basic website for ${money(basic.launch * 12)} prepaid for the first year (${money(basic.launch)}/month equivalent), before GST. GST, domain registration and optional extras may bring the total above ₹10,000. The regular annual price is ${money(basic.price * 12)} before GST.`,
+    ["#pricing", "Compare website plans"],
   ],
   [
     "Can I use my existing domain?",
-    "Yes. Existing-domain connection is part of the planned website scope; new registrations and third-party fees are separate where required.",
+    "Yes. We connect your existing domain as part of the website subscription. New registrations, renewals and third-party fees are separate.",
   ],
   [
-    "What if my requirements grow?",
-    "We can explore additional features, e-commerce, apps or AI. We agree scope and separate pricing before proceeding.",
+    "Can I add business software or AI to my website later?",
+    "Yes. OUMATRA can add booking tools, business dashboards, AI assistants and workflow automation. We agree the scope and quote each upgrade separately before work begins.",
+    ["#estimate", "Build an estimate"],
   ],
   [
-    "What is included in the website subscription?",
-    "Customer-specific design, responsive development, managed hosting, SSL, existing-domain connection and agreed ongoing care. The exact features and deliverables depend on your chosen plan and confirmed project scope.",
+    "What does a SRIJN website development subscription include?",
+    "Every plan includes custom design, responsive development, managed hosting, SSL, connection to your existing domain and agreed ongoing care. The Basic plan includes basic SEO. The proposal sets out the deliverables and support for your plan.",
   ],
   [
     "How long will it take to launch my website?",
@@ -75,23 +76,24 @@ const faq = [
   ],
   [
     "Can I update content myself?",
-    "We can include content management in the appropriate website plan and scope. This is especially useful for businesses that publish regular updates, products, articles or listings.",
+    "The Advanced plan supports self-managed content updates within the agreed scope. We’ll confirm which pages, articles or listings you can edit before development starts.",
   ],
   [
     "Can you build an online store or mobile app?",
-    "Yes. E-commerce, mobile apps, payment gateways, reservation systems, AI and business software are assessed individually. We propose a suitable subscription or hybrid development model rather than promising every solution under a basic website plan.",
+    "Yes. OUMATRA offers e-commerce development and mobile app development for iOS and Android. We quote separately based on your catalogue, payment integrations, platforms and workflows. These services are outside the website plan prices.",
   ],
   [
     "Is the Business Launch Kit compulsory?",
     "No. It is an optional one-time service for businesses that need help establishing their branding and digital presence. If you have your own brand assets, you can start directly with a website.",
+    ["#launch-kit", "See Launch Kit options"],
   ],
   [
     "Are hosting and domain registration included?",
     "Managed hosting and SSL for the agreed website scope are included. Domain registration, renewal, business email, external subscriptions and transaction fees may involve separate supplier charges.",
   ],
   [
-    "What happens after the first year?",
-    "We discuss renewal, upgrades and any transition arrangements before your commitment ends. The launch offer is for the eligible first year, with subsequent pricing and terms confirmed before renewal.",
+    "Can I pay monthly, and what happens after the first year?",
+    `The website plans show monthly equivalents, with 12 months paid upfront. Basic is normally ${money(basic.price)}/month, or ${money(basic.price * 12)} prepaid before GST. The launch offer applies only to the first year. We confirm the applicable regular price and terms before renewal.`,
   ],
   [
     "Can I stop the subscription or transfer my site?",
@@ -233,8 +235,8 @@ function Identity() {
             Technology that feels <em>like your business.</em>
           </h2>
           <p className="lead">
-            SRIJN is how OUMATRA makes thoughtfully designed technology more accessible. Start with what you
-            need today, and build further when the time is right.
+            SRIJN is OUMATRA’s website and app development subscription for small businesses in India. Start
+            with a custom website and add capabilities as you grow.
           </p>
         </div>
         <div className="benefits">
@@ -365,7 +367,7 @@ function Portfolio() {
             <article key={name} className={"work-project " + name.split(" ")[0].toLowerCase()}>
               <div className="work-shot">
                 <Image
-                  alt={name + " website screenshot"}
+                  alt={`${name} homepage — ${description}`}
                   src={screenshot}
                   width={1440}
                   height={900}
@@ -397,6 +399,7 @@ function Portfolio() {
 export default function Srijn() {
   return (
     <main id="main-content" tabIndex={-1} className="srijn">
+      <SrijnSchema faq={faq} />
       <Journey />
       <Comparison />
       <Identity />
@@ -430,10 +433,18 @@ export default function Srijn() {
             <p className="lead">A few things to know before we start.</p>
           </div>
           <div>
-            {faq.map(([question, answer]) => (
+            {faq.map(([question, answer, link]) => (
               <details key={question}>
                 <summary>{question}</summary>
-                <p>{answer}</p>
+                <p>
+                  {answer}
+                  {link && (
+                    <>
+                      {" "}
+                      <a href={link[0]}>{link[1]}</a>
+                    </>
+                  )}
+                </p>
               </details>
             ))}
           </div>

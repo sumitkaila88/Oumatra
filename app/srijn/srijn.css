@@ -816,3 +816,8 @@
 .srijn .sheet-circle {
   max-width: 105px;
 }
+.srijn .faq details a {
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
