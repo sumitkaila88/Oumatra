@@ -1,0 +1,40 @@
+name: IndexNow
+on: deployment_status
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow-${{ github.event.deployment.environment }}-${{ github.event.deployment_status.state }}
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: >-
+      github.repository == 'sumitkaila88/Oumatra' &&
+      github.event.deployment.environment == 'Production' &&
+      github.event.deployment.creator.login == 'vercel[bot]' &&
+      github.event.deployment_status.creator.login == 'vercel[bot]' &&
+      github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore latest production fingerprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-production" \
+            --jq '[.artifacts[] | select(.expired == false)] | max_by(.created_at) | .workflow_run.id // empty')
+          if [[ -n "$run" ]]; then
+            gh run download "$run" -n indexnow-production -D "$RUNNER_TEMP/indexnow"
+          fi
+          mkdir -p "$RUNNER_TEMP/indexnow"
+      - name: Notify IndexNow of changed production URLs
+        run: python3 scripts/indexnow.py "$RUNNER_TEMP/indexnow/pages.json" --submit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-production
+          path: ${{ runner.temp }}/indexnow/pages.json
+          if-no-files-found: error
+          overwrite: true
